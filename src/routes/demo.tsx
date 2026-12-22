@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { DemoWorkspace } from "@/components/site/DemoWorkspace";
@@ -21,20 +20,40 @@ export const Route = createFileRoute("/demo")({
 });
 
 function DemoPage() {
-  const { locale } = useI18n();
-
-  useEffect(() => {
-    document.title =
-      locale === "en-US"
-        ? "Agent Demo | CerneOps"
-        : "Demo de Agentes | CerneOps";
-  }, [locale]);
+  const { isEnglish, setLocale } = useI18n();
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
       <main>
-        <DemoWorkspace />
+        {isEnglish ? (
+          <section className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-5 px-6 pt-32 pb-20 text-center">
+            <h1 className="font-display text-3xl font-semibold sm:text-4xl">
+              The agent demo is available in Portuguese only
+            </h1>
+            <p className="text-muted-foreground">
+              Switch the site to Portuguese to try it, or explore our agents in
+              English.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setLocale("pt-BR")}
+                className="rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110"
+              >
+                View the demo in Portuguese
+              </button>
+              <a
+                href="/agentes-cerneops"
+                className="rounded-lg border border-border bg-surface/60 px-5 py-3 font-medium transition hover:bg-surface"
+              >
+                Explore the agents
+              </a>
+            </div>
+          </section>
+        ) : (
+          <DemoWorkspace />
+        )}
       </main>
       <Footer />
     </div>

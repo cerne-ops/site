@@ -3,6 +3,7 @@ import boostLogo from "@/assets/planos/BOOST.png";
 import scaleLogo from "@/assets/planos/SCALE.png";
 import dominusLogo from "@/assets/planos/DOMINUS.png";
 import trialLogo from "@/assets/planos/TRIAL.png";
+import { restoreAccents } from "@/lib/agent-texts";
 import { type Locale } from "@/lib/i18n";
 
 export type PlanSlug = "trial" | "start" | "boost" | "scale" | "dominus";
@@ -360,8 +361,8 @@ function mapApiPlanToLegacy(plan: LandingApiPlan): Record<string, unknown> {
     stripe_price_id: plan.stripePriceId ?? null,
     agents: Array.isArray(plan.agents)
       ? plan.agents.map((agent) => ({
-          name: agent?.name ?? null,
-          description: agent?.description ?? null,
+          name: restoreAccents(agent?.name),
+          description: restoreAccents(agent?.description),
           group: agent?.group ?? null,
           group_key: agent?.group_key ?? null,
           group_name: agent?.group_name ?? null,

@@ -33,15 +33,17 @@ const desktopNav = [
   { label: "Porque?", to: "/porque" },
 ];
 
+const PORTUGUESE_ONLY = new Set(["/academia", "/demo"]);
+
 export function Header() {
   const { openModal } = useSupraContactModal();
   const { isEnglish, t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleDesktopNav = desktopNav.filter(
-    (item) => !(isEnglish && item.to === "/academia"),
+    (item) => !(isEnglish && PORTUGUESE_ONLY.has(item.to)),
   );
   const visibleMobileNav = nav.filter(
-    (item) => !(isEnglish && item.to === "/academia"),
+    (item) => !(isEnglish && PORTUGUESE_ONLY.has(item.to)),
   );
 
   useEffect(() => {
