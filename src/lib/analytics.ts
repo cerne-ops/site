@@ -142,3 +142,29 @@ export function trackPurchase(payload: PurchaseAnalyticsPayload) {
     plan_slug: payload.planSlug,
   });
 }
+
+export type DemoEvent =
+  | "demo_agent_opened"
+  | "demo_result_viewed"
+  | "demo_whatsapp_clicked"
+  | "demo_trial_clicked";
+
+/** Origem do link (?origem=cerne-whatsapp). Aceita só um rótulo curto, nunca dado pessoal. */
+function getDemoOrigin() {
+  if (typeof window === "undefined") return undefined;
+  const value = new URLSearchParams(window.location.search).get("origem");
+  return value && /^[a-z]+(?:-[a-z]+){0,4}$/.test(value) && value.length <= 40
+    ? value
+    : undefined;
+}
+
+export function trackDemo(event: DemoEvent, payload: AgentAnalyticsPayload) {
+  pushDataLayer({
+    event,
+    agent_name: payload.agentName,
+    agent_slug: payload.agentSlug,
+    agent_group: payload.agentGroup,
+    demo_origin: getDemoOrigin(),
+    page_path: getPagePath(),
+  });
+}

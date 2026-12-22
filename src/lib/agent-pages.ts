@@ -126,7 +126,7 @@ const agentNameTranslations: Record<string, string> = {
 };
 
 const headingTranslations: Record<string, string> = {
-  "Introdução com dor do cliente": "Introduction: customer pain",
+  "Quando este agente ajuda": "When this agent helps",
   "Principais desafios do processo manual":
     "Main challenges in the manual process",
   "Como funciona o Selecionador e Ranqueador de Currículos da CerneOps":

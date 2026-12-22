@@ -17,7 +17,7 @@ keywords:
 
 # Calculador de Perdas e Sobras: IA para análise de perdas e sobras em empresas
 
-## Introdução com dor do cliente
+## Quando este agente ajuda
 
 Empresas de alimentação convivem diariamente com processos que parecem simples, mas exigem atenção, padronização e rastreabilidade. Receitas, compras, produção, validade, custos, cardápios, rótulos e boas práticas dependem de dados corretos e de revisão responsável. Quando essas informações ficam espalhadas em planilhas, anotações, mensagens e modelos antigos, a operação perde ritmo e aumenta o risco de retrabalho.
 

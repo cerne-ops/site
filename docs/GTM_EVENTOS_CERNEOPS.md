@@ -18,6 +18,10 @@ Configurar os eventos de negocio da CerneOps no Google Tag Manager e envia-los a
 - `checkout_started`
 - `sign_up`
 - `trial_started`
+- `demo_agent_opened`
+- `demo_result_viewed`
+- `demo_whatsapp_clicked`
+- `demo_trial_clicked`
 
 ## Evento preparado, mas ainda nao ativado
 
@@ -39,6 +43,16 @@ Crie no GTM uma variavel de Data Layer para cada parametro usado pelos eventos.
 | `DLV - page_path` | `page_path` |
 | `DLV - cta_label` | `cta_label` |
 | `DLV - cta_position` | `cta_position` |
+
+### Demo
+
+Usa também `agent_name`, `agent_slug`, `agent_group` e `page_path`.
+
+| Nome da variavel GTM | Nome no Data Layer |
+| --- | --- |
+| `DLV - demo_origin` | `demo_origin` |
+
+`demo_origin` vem do endereço, por exemplo `/demo/validador-de-nfe?origem=cerne-whatsapp`. O Site só aceita letras minúsculas e hífen. Nunca coloque telefone, nome ou empresa no endereço.
 
 ### Planos
 
@@ -78,6 +92,10 @@ Configuracao padrao:
 | `CE - checkout_started` | `checkout_started` |
 | `CE - sign_up` | `sign_up` |
 | `CE - trial_started` | `trial_started` |
+| `CE - demo_agent_opened` | `demo_agent_opened` |
+| `CE - demo_result_viewed` | `demo_result_viewed` |
+| `CE - demo_whatsapp_clicked` | `demo_whatsapp_clicked` |
+| `CE - demo_trial_clicked` | `demo_trial_clicked` |
 
 ## Tags GA4 Event
 

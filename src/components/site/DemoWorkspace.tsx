@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   AlertCircle,
   Bot,
@@ -8,11 +8,14 @@ import {
   CircleCheck,
   FileText,
   Loader2,
+  MessageCircle,
   Search,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { getAgentPages, getAgentSlugByName } from "@/lib/agent-pages";
+import { trackDemo, type DemoEvent } from "@/lib/analytics";
+import { DEMO_HIGHLIGHTS, getDemoWhatsappUrl } from "@/lib/demo-highlights";
 import {
   hasMeaningfulResultValue,
   isTechnicalResultKey,
@@ -754,6 +757,84 @@ function isRecordLikeTable(value: unknown): value is Record<string, unknown>[] {
   );
 }
 
+/** No celular, tabela com três colunas ou mais vira um cartão por linha. */
+function ResultTable({
+  caption,
+  columns,
+  rows,
+  className = "",
+}: {
+  caption: string;
+  columns: string[];
+  rows: ReactNode[][];
+  className?: string;
+}) {
+  const stacked = columns.length > 2;
+  return (
+    <div
+      className={`overflow-x-auto rounded-lg border border-border ${className}`}
+    >
+      <table
+        role="table"
+        className={`w-full text-left text-sm ${stacked ? "max-sm:block" : ""}`}
+      >
+        <caption className="sr-only">{caption}</caption>
+        <thead
+          role="rowgroup"
+          className={`bg-background/70 text-muted-foreground ${stacked ? "max-sm:sr-only" : ""}`}
+        >
+          <tr role="row">
+            {columns.map((column, index) => (
+              <th
+                key={`${column}-${index}`}
+                role="columnheader"
+                scope="col"
+                className="px-3 py-2 font-medium sm:whitespace-nowrap"
+              >
+                <InlineResultText text={column} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody
+          role="rowgroup"
+          className={`divide-y divide-border/55 ${stacked ? "max-sm:block" : ""}`}
+        >
+          {rows.map((row, rowIndex) => (
+            <tr
+              key={rowIndex}
+              role="row"
+              className={stacked ? "max-sm:block max-sm:py-2" : ""}
+            >
+              {row.map((cell, index) => (
+                <td
+                  key={index}
+                  role="cell"
+                  className={`max-w-md whitespace-pre-wrap break-words px-3 py-2.5 align-top leading-6 text-foreground/80 sm:min-w-36 ${
+                    stacked
+                      ? `max-sm:block max-sm:max-w-none max-sm:py-1 ${index === 0 ? "max-sm:font-semibold max-sm:text-foreground" : ""}`
+                      : ""
+                  }`}
+                >
+                  {stacked ? (
+                    <span
+                      aria-hidden="true"
+                      className="block text-xs font-normal leading-5 text-muted-foreground sm:hidden"
+                    >
+                      <InlineResultText text={columns[index]} />
+                    </span>
+                  ) : null}
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function ResultJsonValue({
   value,
   fieldKey,
@@ -884,49 +965,22 @@ function ResultJsonValue({
     }
     if (isFlatTable) {
       return (
-        <div
-          className={`overflow-x-auto rounded-lg border border-border ${
-            depth === 0 ? "xl:col-span-2" : ""
-          }`}
-        >
-          <table className="min-w-full divide-y divide-border/60 text-left text-sm">
-            <caption className="sr-only">
-              Dados estruturados do resultado do agente
-            </caption>
-            <thead className="bg-background/70 text-muted-foreground">
-              <tr>
-                {columns.map((column) => (
-                  <th
-                    key={column}
-                    scope="col"
-                    className="whitespace-nowrap px-3 py-2 font-medium"
-                  >
-                    {resultLabel(column)}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/50">
-              {records.map((row, rowIndex) => (
-                <tr key={rowIndex}>
-                  {columns.map((column) => (
-                    <td
-                      key={column}
-                      className="min-w-36 max-w-md whitespace-pre-wrap break-words px-3 py-2.5 align-top leading-6 text-foreground/80"
-                    >
-                      <ResultJsonValue
-                        value={row[column] ?? "-"}
-                        fieldKey={column}
-                        depth={depth + 1}
-                        archetype={archetype}
-                      />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <ResultTable
+          caption="Dados estruturados do resultado do agente"
+          className={depth === 0 ? "xl:col-span-2" : ""}
+          columns={columns.map(resultLabel)}
+          rows={records.map((row) =>
+            columns.map((column) => (
+              <ResultJsonValue
+                key={column}
+                value={row[column] ?? "-"}
+                fieldKey={column}
+                depth={depth + 1}
+                archetype={archetype}
+              />
+            )),
+          )}
+        />
       );
     }
     return (
@@ -1084,13 +1138,21 @@ function ResultJsonValue({
   );
 }
 
+type MarkdownListItem = {
+  text: string;
+  depth: number;
+  checked?: boolean;
+  /** Número escrito no texto; a lista pode continuar depois de subitens. */
+  number?: number;
+};
+
 type MarkdownBlock =
   | { kind: "heading"; level: number; text: string }
   | { kind: "paragraph"; text: string }
   | {
       kind: "list";
       ordered: boolean;
-      items: Array<{ text: string; depth: number; checked?: boolean }>;
+      items: MarkdownListItem[];
     }
   | { kind: "table"; columns: string[]; rows: string[][] }
   | { kind: "code"; language: string; content: string }
@@ -1236,13 +1298,13 @@ function parseMarkdownBlocks(output: string): MarkdownBlock[] {
     const listMatch = lines[index].match(listPattern);
     if (listMatch) {
       const ordered = /^\d+[.)]$/.test(listMatch[2]);
-      const items: Array<{ text: string; depth: number; checked?: boolean }> =
-        [];
+      const items: MarkdownListItem[] = [];
       while (index < lines.length) {
         const match = lines[index].match(listPattern);
         if (!match) break;
         items.push({
           text: match[4].trim(),
+          number: /^\d/.test(match[2]) ? parseInt(match[2], 10) : undefined,
           depth: Math.min(
             3,
             Math.floor(match[1].replace(/\t/g, "  ").length / 2),
@@ -1400,46 +1462,19 @@ function ResultMarkdownBlocks({ blocks }: { blocks: MarkdownBlock[] }) {
         }
         if (block.kind === "table") {
           return (
-            <div
+            <ResultTable
               key={index}
-              className="overflow-x-auto rounded-lg border border-border"
-            >
-              <table className="min-w-full divide-y divide-border/70 text-left text-sm">
-                <caption className="sr-only">
-                  Tabela apresentada no resultado do agente
-                </caption>
-                <thead className="bg-background/70 text-left text-muted-foreground">
-                  <tr>
-                    {block.columns.map((column) => (
-                      <th
-                        key={column}
-                        scope="col"
-                        className="whitespace-nowrap px-3 py-2 font-medium"
-                      >
-                        <InlineResultText text={column} />
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border/55">
-                  {block.rows.map((row, rowIndex) => (
-                    <tr
-                      key={rowIndex}
-                      className="transition-colors hover:bg-background/80"
-                    >
-                      {block.columns.map((column, columnIndex) => (
-                        <td
-                          key={`${column}-${columnIndex}`}
-                          className="min-w-36 max-w-md whitespace-pre-wrap break-words px-3 py-2.5 align-top leading-6 text-foreground/80"
-                        >
-                          <InlineResultText text={row[columnIndex] || "-"} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+              caption="Tabela apresentada no resultado do agente"
+              columns={block.columns}
+              rows={block.rows.map((row) =>
+                block.columns.map((_, columnIndex) => (
+                  <InlineResultText
+                    key={columnIndex}
+                    text={row[columnIndex] || "-"}
+                  />
+                )),
+              )}
+            />
           );
         }
         if (block.kind === "list") {
@@ -1457,13 +1492,7 @@ function ResultMarkdownBlocks({ blocks }: { blocks: MarkdownBlock[] }) {
                       : "◯"
                     : null;
                 const numberedPrefix =
-                  block.ordered && item.depth === 0
-                    ? `${
-                        block.items
-                          .slice(0, itemIndex + 1)
-                          .filter((candidate) => candidate.depth === 0).length
-                      }.`
-                    : null;
+                  item.number !== undefined ? `${item.number}.` : null;
                 return (
                   <li
                     key={`${item.text}-${itemIndex}`}
@@ -1705,17 +1734,49 @@ function downloadDemoResult(result: DemoResult) {
   URL.revokeObjectURL(url);
 }
 
-export function DemoWorkspace() {
-  const [agents, setAgents] = useState<DemoAgent[]>([]);
+function scrollToElement(element: HTMLElement | null) {
+  element?.scrollIntoView({
+    block: "start",
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+}
+
+function trackAgent(event: DemoEvent, agent: DemoAgent) {
+  trackDemo(event, {
+    agentName: agent.title,
+    agentSlug: agent.slug ?? "",
+    agentGroup: agent.group,
+  });
+}
+
+export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
+  // Com link direto, o agente já sai na primeira resposta do servidor.
+  const [linkedAgent] = useState(() =>
+    agentSlug
+      ? getLocalFallbackAgents().find((agent) => agent.slug === agentSlug)
+      : undefined,
+  );
+  const [agents, setAgents] = useState<DemoAgent[]>(
+    linkedAgent ? [linkedAgent] : [],
+  );
   const [isLoadingAgents, setIsLoadingAgents] = useState(true);
   const [hasAgentError, setHasAgentError] = useState(false);
-  const [selectedId, setSelectedId] = useState("");
+  const [selectedId, setSelectedId] = useState(linkedAgent?.id ?? "");
   const [search, setSearch] = useState("");
-  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
-  const [fields, setFields] = useState<DemoField[]>([]);
+  const [openGroups, setOpenGroups] = useState<Set<string>>(
+    new Set(linkedAgent ? [linkedAgent.group] : []),
+  );
+  const [isListOpen, setIsListOpen] = useState(!linkedAgent);
+  const [fields, setFields] = useState<DemoField[]>(() =>
+    linkedAgent ? createFields(linkedAgent) : [],
+  );
   const [status, setStatus] = useState<"idle" | "loading" | "success">("idle");
   const [result, setResult] = useState<DemoResult | null>(null);
   const executionRef = useRef(0);
+  const agentRef = useRef<HTMLElement>(null);
+  const resultRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -1730,8 +1791,16 @@ export function DemoWorkspace() {
         const resolvedAgents = nextAgents.length
           ? nextAgents
           : getLocalFallbackAgents();
+        if (
+          linkedAgent &&
+          !resolvedAgents.some((agent) => agent.slug === linkedAgent.slug)
+        ) {
+          resolvedAgents.push(linkedAgent);
+        }
         const preferredAgent =
-          resolvedAgents.find(isInitialAgent) ?? resolvedAgents[0];
+          (linkedAgent
+            ? resolvedAgents.find((agent) => agent.slug === linkedAgent.slug)
+            : resolvedAgents.find(isInitialAgent)) ?? resolvedAgents[0];
         setAgents(resolvedAgents);
         setSelectedId(preferredAgent?.id ?? "");
         setFields(preferredAgent ? createFields(preferredAgent) : []);
@@ -1752,7 +1821,7 @@ export function DemoWorkspace() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [linkedAgent]);
 
   const selectedAgent = useMemo(
     () => agents.find((agent) => agent.id === selectedId) ?? agents[0],
@@ -1773,6 +1842,15 @@ export function DemoWorkspace() {
       return new Set([selectedAgent.group]);
     });
   }, [selectedAgent]);
+
+  const openedAgent = isLoadingAgents ? undefined : selectedAgent;
+  useEffect(() => {
+    if (openedAgent) trackAgent("demo_agent_opened", openedAgent);
+  }, [openedAgent]);
+
+  useEffect(() => {
+    if (result) scrollToElement(resultRef.current);
+  }, [result]);
 
   const groupedAgents = useMemo(() => {
     const normalizedSearch = normalizeDemoKey(search);
@@ -1801,6 +1879,12 @@ export function DemoWorkspace() {
     setResult(null);
     setStatus("idle");
     setOpenGroups((current) => new Set(current).add(agent.group));
+    if (linkedAgent) setIsListOpen(false);
+    window.requestAnimationFrame(() => {
+      const top = agentRef.current?.getBoundingClientRect().top ?? 0;
+      const isVisible = top >= 0 && top < window.innerHeight / 2;
+      if (!isVisible) scrollToElement(agentRef.current);
+    });
   };
 
   const handleExample = () => {
@@ -1832,6 +1916,7 @@ export function DemoWorkspace() {
           }
           setResult(createDemoResult(selectedAgent, fields, golden));
           setStatus("success");
+          trackAgent("demo_result_viewed", selectedAgent);
         },
       );
     }, 850);
@@ -1846,6 +1931,20 @@ export function DemoWorkspace() {
     });
   };
 
+  const runLabel =
+    status === "loading" ? (
+      <>
+        <Loader2 className="h-4 w-4 animate-spin" />
+        Preparando o resultado...
+      </>
+    ) : (
+      <>
+        <Sparkles className="h-4 w-4" />
+        Ver o resultado
+      </>
+    );
+  const highlight = selectedAgent && DEMO_HIGHLIGHTS[selectedAgent.title];
+
   return (
     <>
       <div className="relative min-h-screen overflow-hidden bg-hero pt-32 pb-20">
@@ -1857,118 +1956,150 @@ export function DemoWorkspace() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[350px_minmax(0,1fr)]">
-            <aside className="min-w-0 overflow-x-clip rounded-2xl border border-border bg-background/65 p-5 shadow-elevated backdrop-blur-sm">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="font-display text-2xl font-semibold">
-                    Selecione um agente por setor
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Escolha o setor e o agente que deseja testar.
-                  </p>
-                </div>
-                <Bot className="mt-1 h-5 w-5 shrink-0 text-ember" />
-              </div>
-
-              <label className="relative mt-5 block">
-                <span className="sr-only">Buscar setor ou agente</span>
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder={"Buscar setor ou agente"}
-                  className="h-11 w-full rounded-lg border border-border bg-surface/50 pl-10 pr-3 text-sm outline-none transition placeholder:text-muted-foreground/75 focus:border-ember/60 focus:ring-2 focus:ring-ember/20"
-                />
-              </label>
-
-              {isLoadingAgents ? (
-                <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin text-ember" />
-                  Carregando catálogo oficial...
-                </div>
+            <aside
+              className={`min-w-0 overflow-x-clip rounded-2xl border border-border bg-background/65 p-5 shadow-elevated backdrop-blur-sm ${
+                linkedAgent ? "max-lg:order-2" : ""
+              }`}
+            >
+              {linkedAgent ? (
+                <button
+                  type="button"
+                  aria-expanded={isListOpen}
+                  onClick={() => setIsListOpen((current) => !current)}
+                  className="flex w-full items-center justify-between gap-3 py-1 text-left font-medium lg:hidden"
+                >
+                  Ver outros agentes
+                  {isListOpen ? (
+                    <ChevronUp className="h-4 w-4" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4" />
+                  )}
+                </button>
               ) : null}
+              <div
+                className={
+                  linkedAgent
+                    ? `max-lg:mt-4 ${isListOpen ? "" : "max-lg:hidden"}`
+                    : ""
+                }
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-display text-2xl font-semibold">
+                      Selecione um agente por setor
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Escolha o setor e o agente que deseja testar.
+                    </p>
+                  </div>
+                  <Bot className="mt-1 h-5 w-5 shrink-0 text-ember" />
+                </div>
 
-              {hasAgentError ? (
-                <p className="mt-4 text-xs leading-relaxed text-amber-200">
-                  Catálogo dinâmico indisponível. Exibindo a cópia local dos
-                  agentes para a demonstração.
-                </p>
-              ) : null}
+                <label className="relative mt-5 block">
+                  <span className="sr-only">Buscar setor ou agente</span>
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder={"Buscar setor ou agente"}
+                    className="h-11 w-full rounded-lg border border-border bg-surface/50 pl-10 pr-3 text-sm outline-none transition placeholder:text-muted-foreground/75 focus:border-ember/60 focus:ring-2 focus:ring-ember/20"
+                  />
+                </label>
 
-              <div className="mt-5 space-y-2">
-                {groupedAgents.map(([group, groupAgents]) => {
-                  const isOpen = openGroups.has(group);
-                  return (
-                    <div
-                      key={group}
-                      className="rounded-xl border border-border/80 bg-surface/30"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleGroup(group)}
-                        aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-surface/70"
+                {isLoadingAgents ? (
+                  <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+                    <Loader2 className="h-4 w-4 animate-spin text-ember" />
+                    Carregando catálogo oficial...
+                  </div>
+                ) : null}
+
+                {hasAgentError ? (
+                  <p className="mt-4 text-xs leading-relaxed text-amber-200">
+                    Catálogo dinâmico indisponível. Exibindo a cópia local dos
+                    agentes para a demonstração.
+                  </p>
+                ) : null}
+
+                <div className="mt-5 space-y-2">
+                  {groupedAgents.map(([group, groupAgents]) => {
+                    const isOpen = openGroups.has(group);
+                    return (
+                      <div
+                        key={group}
+                        className="rounded-xl border border-border/80 bg-surface/30"
                       >
-                        <span className="flex min-w-0 items-center gap-2">
-                          <Bot className="h-4 w-4 shrink-0 text-ember" />
-                          <span className="truncate text-sm font-medium">
-                            {group}
+                        <button
+                          type="button"
+                          onClick={() => toggleGroup(group)}
+                          aria-expanded={isOpen}
+                          className="flex w-full items-center justify-between gap-3 px-3 py-3 text-left transition hover:bg-surface/70"
+                        >
+                          <span className="flex min-w-0 items-center gap-2">
+                            <Bot className="h-4 w-4 shrink-0 text-ember" />
+                            <span className="truncate text-sm font-medium">
+                              {group}
+                            </span>
                           </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                          {groupAgents.length} agentes
-                          {isOpen ? (
-                            <ChevronUp className="h-4 w-4" />
-                          ) : (
-                            <ChevronDown className="h-4 w-4" />
-                          )}
-                        </span>
-                      </button>
+                          <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                            {groupAgents.length} agentes
+                            {isOpen ? (
+                              <ChevronUp className="h-4 w-4" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4" />
+                            )}
+                          </span>
+                        </button>
 
-                      {isOpen ? (
-                        <div className="border-t border-border/70 p-2">
-                          {groupAgents.map((agent) => {
-                            const selected = selectedAgent?.id === agent.id;
-                            return (
-                              <button
-                                key={agent.id}
-                                type="button"
-                                onClick={() => selectAgent(agent)}
-                                className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                                  selected
-                                    ? "bg-ember/15 text-foreground ring-1 ring-ember"
-                                    : "text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
-                                }`}
-                              >
-                                <span className="min-w-0 truncate">
-                                  {agent.title}
-                                </span>
-                                {selected ? (
-                                  <Check className="h-4 w-4 shrink-0 text-ember" />
-                                ) : null}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      ) : null}
-                    </div>
-                  );
-                })}
-              </div>
+                        {isOpen ? (
+                          <div className="border-t border-border/70 p-2">
+                            {groupAgents.map((agent) => {
+                              const selected = selectedAgent?.id === agent.id;
+                              return (
+                                <button
+                                  key={agent.id}
+                                  type="button"
+                                  onClick={() => selectAgent(agent)}
+                                  className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                                    selected
+                                      ? "bg-ember/15 text-foreground ring-1 ring-ember"
+                                      : "text-muted-foreground hover:bg-surface-elevated hover:text-foreground"
+                                  }`}
+                                >
+                                  <span className="min-w-0 truncate">
+                                    {agent.title}
+                                  </span>
+                                  {selected ? (
+                                    <Check className="h-4 w-4 shrink-0 text-ember" />
+                                  ) : null}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
 
-              <div className="mt-5 rounded-xl border border-circuit/25 bg-circuit/5 p-4 text-sm leading-relaxed text-muted-foreground">
-                <ShieldCheck className="mb-2 h-5 w-5 text-circuit" />
-                Todos os agentes operam com{" "}
-                <span className="font-medium text-foreground">zero código</span>
-                , seguindo os princípios Core de simplicidade, redução de
-                burocracia e praticidade operacional.
+                <div className="mt-5 rounded-xl border border-circuit/25 bg-circuit/5 p-4 text-sm leading-relaxed text-muted-foreground">
+                  <ShieldCheck className="mb-2 h-5 w-5 text-circuit" />
+                  Todos os agentes operam com{" "}
+                  <span className="font-medium text-foreground">
+                    zero código
+                  </span>
+                  , seguindo os princípios Core de simplicidade, redução de
+                  burocracia e praticidade operacional.
+                </div>
               </div>
             </aside>
 
             {/* O tradutor da página não pode restaurar textos do agente anterior neste painel. */}
             <main data-i18n-frozen="true" className="min-w-0 space-y-6">
               {selectedAgent ? (
-                <section className="rounded-2xl border border-border bg-background/65 p-5 shadow-elevated backdrop-blur-sm sm:p-7">
+                <section
+                  ref={agentRef}
+                  className="scroll-mt-28 rounded-2xl border border-border bg-background/65 p-5 shadow-elevated backdrop-blur-sm sm:p-7"
+                >
                   <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
                     <div>
                       <div className="font-mono text-xs uppercase tracking-widest text-ember">
@@ -1978,10 +2109,18 @@ export function DemoWorkspace() {
                         {selectedAgent.title}
                       </h1>
                       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                        {selectedAgent.description}
+                        {isLoadingAgents ? "" : selectedAgent.description}
                       </p>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <button
+                      type="submit"
+                      form="demo-form"
+                      disabled={!canRun}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 lg:hidden"
+                    >
+                      {runLabel}
+                    </button>
+                    <div className="hidden shrink-0 items-center gap-2 lg:flex">
                       <button
                         type="button"
                         onClick={handleExample}
@@ -1993,7 +2132,11 @@ export function DemoWorkspace() {
                     </div>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                  <form
+                    id="demo-form"
+                    onSubmit={handleSubmit}
+                    className="mt-6 space-y-5"
+                  >
                     <p className="text-xs leading-relaxed text-muted-foreground">
                       Dados fictícios de exemplo, somente para leitura. No
                       CerneOps, você preenche com as informações da sua empresa.
@@ -2043,14 +2186,7 @@ export function DemoWorkspace() {
                         disabled={!canRun}
                         className="inline-flex items-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
                       >
-                        {status === "loading" ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Sparkles className="h-4 w-4" />
-                        )}
-                        {status === "loading"
-                          ? "Executando demonstração..."
-                          : "Executar análise"}
+                        {runLabel}
                       </button>
                     </div>
                   </form>
@@ -2063,9 +2199,10 @@ export function DemoWorkspace() {
 
               {result && selectedAgent ? (
                 <section
+                  ref={resultRef}
                   data-testid="demo-result"
                   aria-live="polite"
-                  className="rounded-xl border border-border bg-surface/90 p-5 shadow-elevated backdrop-blur-sm"
+                  className="scroll-mt-28 rounded-xl border border-border bg-surface/90 p-5 shadow-elevated backdrop-blur-sm"
                 >
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div>
@@ -2086,6 +2223,20 @@ export function DemoWorkspace() {
                       Exportar relatório
                     </button>
                   </div>
+
+                  {highlight ? (
+                    <div
+                      data-testid="demo-highlight"
+                      className="mt-4 rounded-lg border border-ember/40 bg-ember/10 p-4"
+                    >
+                      <p className="font-display text-xl font-semibold leading-snug text-foreground">
+                        {highlight.headline}
+                      </p>
+                      <p className="mt-1.5 text-sm leading-6 text-foreground/80">
+                        {highlight.detail}
+                      </p>
+                    </div>
+                  ) : null}
 
                   <details className="mt-4 rounded-lg border border-border bg-background/60">
                     <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground/85 marker:text-muted-foreground">
@@ -2114,7 +2265,9 @@ export function DemoWorkspace() {
                 </section>
               ) : null}
 
-              {result ? <TrialCta /> : null}
+              {result && selectedAgent ? (
+                <NextStepCta agent={selectedAgent} />
+              ) : null}
             </main>
           </div>
         </div>
@@ -2123,40 +2276,49 @@ export function DemoWorkspace() {
   );
 }
 
-function TrialCta() {
+function NextStepCta({ agent }: { agent: DemoAgent }) {
+  const whatsappUrl = getDemoWhatsappUrl(agent.title);
+  const primaryClass =
+    "gradient-ember font-semibold text-primary-foreground shadow-ember hover:brightness-110";
+  const secondaryClass =
+    "border border-border bg-surface/60 font-medium hover:bg-surface";
   return (
     <section
-      data-testid="demo-trial-cta"
+      data-testid="demo-next-step"
       className="rounded-2xl border border-ember/35 bg-ember/10 p-5 shadow-elevated sm:p-6"
     >
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ember/40 bg-ember/15 text-ember">
-            <Sparkles className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-ember">
-              Próximo passo
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-semibold leading-tight">
-              Agora veja os ganhos em sua empresa na prática,{" "}
-              <span className="text-ember">
-                teste nosso trial gratuitamente
-              </span>
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Leve o fluxo para os dados e rotinas reais da sua empresa. Esta
-              demonstração usa dados fictícios para mostrar como o agente
-              organiza o resultado.
-            </p>
-          </div>
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-ember">
+            Próximo passo
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold leading-tight">
+            Veja este agente com os dados da sua empresa
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Esta demonstração usa dados fictícios. No teste grátis, você usa as
+            informações e rotinas reais da sua empresa.
+          </p>
         </div>
-        <a
-          href="https://cerneops.com.br/planos/trial"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110"
-        >
-          Testar o Trial gratuitamente
-        </a>
+        <div className="flex shrink-0 flex-col gap-3">
+          {whatsappUrl ? (
+            <a
+              href={whatsappUrl}
+              onClick={() => trackAgent("demo_whatsapp_clicked", agent)}
+              className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 transition ${primaryClass}`}
+            >
+              <MessageCircle className="h-4 w-4" />
+              Falar com a Cerne no WhatsApp
+            </a>
+          ) : null}
+          <a
+            href="https://cerneops.com.br/planos/trial"
+            onClick={() => trackAgent("demo_trial_clicked", agent)}
+            className={`inline-flex items-center justify-center rounded-lg px-5 py-3 transition ${whatsappUrl ? secondaryClass : primaryClass}`}
+          >
+            Começar o teste grátis
+          </a>
+        </div>
       </div>
     </section>
   );
