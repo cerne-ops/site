@@ -2,6 +2,13 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import {
+  hasMeaningfulResultValue as meaningful,
+  hasResultLabel,
+  isTechnicalResultKey,
+  resultLabel,
+  resultValueText,
+} from "../src/lib/demo-result-labels.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -14,14 +21,6 @@ async function readGeneratedArray(relativePath, exportName) {
     throw new Error(`Não foi possível ler ${exportName} em ${relativePath}.`);
   }
   return JSON.parse(source.slice(start + prefix.length, end + 1));
-}
-
-function meaningful(value) {
-  if (value === null || value === undefined) return false;
-  if (typeof value === "string") return value.trim().length > 0;
-  if (typeof value !== "object") return true;
-  if (Array.isArray(value)) return value.some(meaningful);
-  return Object.values(value).some(meaningful);
 }
 
 function markdownShape(output) {
@@ -78,10 +77,7 @@ function classify(value, output) {
 }
 
 const [scenarios, snapshots] = await Promise.all([
-  readGeneratedArray(
-    "src/lib/core-demo-scenarios.generated.ts",
-    "CORE_DEMO_SCENARIOS",
-  ),
+  readGeneratedArray("src/lib/demo-scenarios.ts", "DEMO_SCENARIOS"),
   readGeneratedArray(
     "src/lib/core-demo-golden-results.generated.ts",
     "CORE_DEMO_GOLDEN_RESULTS",
@@ -104,26 +100,83 @@ for (const code of snapshotCodes) {
   if (!scenarioCodes.has(code)) errors.push(`Cenário ausente: ${code}.`);
 }
 
-const internalField =
-  /^(?:files?|structuredResult|activeRunId|inviteEmailDrafts|inviteSendingKey|inviteModal|result|resultText|resultStructured|usage|feedback|loading|processing|runtimeConfig|agentConfig)$/i;
+const accentedWords = (
+  await readFile(
+    path.join(root, "execution/qa_palavras_com_acento.txt"),
+    "utf8",
+  )
+)
+  .split("\n")
+  .filter(Boolean);
+const plain = (word) => word.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const missingAccent = new Map(accentedWords.map((w) => [plain(w), w]));
+const internalTerm =
+  /\b(?:gateway[\w-]*|schema|snapshot|structured_\w+|\w+_v\d+|undefined|\[object Object\])\b|\bas (?:const|[A-Z]\w+)\b|["']\s+as\s/;
 const englishLabel =
-  /\b(?:Analysis|Date|Job|Description|Files?|Input|Rules?|Context|Period|Report|Required|Criteria|Current|Target|Source|Details?|Goal|Type|Name|Text|Document|Company|Client|Items?|Scope|Format|Language|Currency|Quantity|Category|Review|Role|Title|Objective|Constraints?|Profile|Result|Active|Modal|Sending|Drafts?|Statement|Start|End|Tolerance|Financial|Fleet|Incident|Inspection|Interaction|Investigation|Offer|Order|Points|Precedent|Reference|Template)\b/i;
+  /\b(?:Activity|Agenda Item|Analysis|Audience|Base Dates|Candidate|Case|Channels|Company|Context|Coverage|Criteria|Current|Custom|Date|Default|Description|Desired|Details?|Documents?|Employees|Expected|Expenses|Experience|Exposed|Files?|Financial|Fix|Glossary|Goal|Input|Items?|Job|Legal|Mode|Name|Notes|Objectives?|Owner|Parameters|Participants|Payroll|Period|Pillars|Place|Provided|Question|Reference|Remove|Report|Required|Resumes|Revenue|Rigor of|Role|Rules?|Scope|Score|Sources?|Suggest|Target|Tax|Text|Title|Tone|Transcript|Type|Unit|Value|Weights)\b/;
+
+// Textos em que a falta de acento é o próprio assunto do exemplo ou é outro idioma.
+const accentExceptions = new Set([
+  "limpador_padronizador_banco_dados:dataInput",
+  "limpador_padronizador_banco_dados:output",
+]);
+const foreignTextKeys = new Set([
+  "texto_traduzido",
+  "titulo_traduzido",
+  "traducao",
+]);
+
+function checkText(where, text, { accents = true } = {}) {
+  const clean = String(text).replace(/https?:\/\/\S+|\S+@\S+|`[^`]*`/g, " ");
+  const term = clean.match(internalTerm);
+  if (term) errors.push(`Termo interno em ${where}: ${term[0]}.`);
+  if (!accents) return;
+  const words = new Set(clean.match(/[A-Za-zÀ-ÿ_-]+/g) || []);
+  for (const word of words) {
+    const fixed = missingAccent.get(word.toLowerCase());
+    if (fixed) errors.push(`Falta acento em ${where}: ${word} (${fixed}).`);
+  }
+}
+
+function checkStructured(where, value, key = "") {
+  if (Array.isArray(value)) {
+    for (const item of value) checkStructured(where, item, key);
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const [childKey, child] of Object.entries(value)) {
+      if (isTechnicalResultKey(childKey)) continue;
+      if (!hasResultLabel(childKey))
+        errors.push(`Campo sem rótulo em ${where}: ${childKey}.`);
+      checkText(where, resultLabel(childKey));
+      checkStructured(where, child, childKey);
+    }
+    return;
+  }
+  if (!meaningful(value)) return;
+  const text = resultValueText(value);
+  if (/^[a-z0-9]+(?:_[a-z0-9]+)+$/.test(text))
+    errors.push(`Valor em código em ${where}: ${key} = ${text}.`);
+  checkText(where, text, { accents: !foreignTextKeys.has(key) });
+}
+
 for (const scenario of scenarios) {
+  const code = scenario.agentCode;
+  checkText(code, scenario.title);
   const fieldKeys = new Set();
   for (const field of scenario.fields || []) {
-    if (fieldKeys.has(field.key))
-      errors.push(`Campo duplicado em ${scenario.agentCode}: ${field.key}.`);
+    const where = `${code}:${field.key}`;
+    const value = scenario.values?.[field.key];
+    if (fieldKeys.has(field.key)) errors.push(`Campo duplicado: ${where}.`);
     fieldKeys.add(field.key);
-    if (internalField.test(field.key))
-      errors.push(
-        `Estado interno exposto em ${scenario.agentCode}: ${field.key}.`,
-      );
-    if (!meaningful(scenario.values?.[field.key]))
-      errors.push(`Entrada vazia em ${scenario.agentCode}: ${field.key}.`);
+    if (!meaningful(value)) errors.push(`Entrada vazia: ${where}.`);
+    if (/^(?:true|false|default)$/.test(String(value)))
+      errors.push(`Valor em código em ${where}: ${value}.`);
     if (englishLabel.test(String(field.label || "")))
-      errors.push(
-        `Rótulo não localizado em ${scenario.agentCode}: ${field.label}.`,
-      );
+      errors.push(`Rótulo em inglês em ${where}: ${field.label}.`);
+    checkText(where, field.label);
+    checkText(where, field.placeholder || "");
+    checkText(where, value, { accents: !accentExceptions.has(where) });
   }
 }
 
@@ -150,10 +203,19 @@ for (const snapshot of snapshots) {
   try {
     parsed = JSON.parse(output);
     stats.json += 1;
+    checkStructured(snapshot.agentCode, parsed);
     if (!meaningful(parsed))
       errors.push(`JSON sem conteúdo útil: ${snapshot.agentCode}.`);
   } catch {
     stats.markdown += 1;
+    const where = `${snapshot.agentCode}:output`;
+    if (snapshot.structuredResult)
+      checkStructured(snapshot.agentCode, snapshot.structuredResult);
+    checkText(where, output, { accents: !accentExceptions.has(where) });
+    for (const line of output.split("\n")) {
+      if ((line.match(/\*\*/g) || []).length % 2)
+        errors.push(`Negrito não fechado em ${where}: ${line.trim()}.`);
+    }
     const shape = markdownShape(output);
     stats.tables += shape.tables;
     stats.fencedVisuals += shape.fences;

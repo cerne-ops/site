@@ -8,7 +8,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 | --- | --- | --- |
 | Operação local | [`run_site_local.md`](../directives/run_site_local.md) e [`deploy_local_preview.md`](../directives/deploy_local_preview.md) | Desenvolvimento via Vite; validação do build via `server.mjs` |
 | Produção | [`deploy_vps.md`](../directives/deploy_vps.md) | VPS + Nginx + PM2, processo `cerne-site` |
-| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.31` no código e em produção |
+| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.33` no código e em produção |
 | Catálogo público | [`Agentes/README.md`](../Agentes/README.md) e `Agentes/*.md` | 68 páginas documentadas |
 | Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` publicada |
 | Analytics | `docs/GTM_EVENTOS_CERNEOPS.md` e `src/lib/analytics.ts` | Eventos implementados; `purchase` depende de confirmação confiável |
@@ -17,8 +17,9 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 
 - Rotas principais confirmadas em produção: `/`, `/demo`, `/planos/trial`, `/planos/boost` e `/academia`.
 - PT-BR é o idioma padrão e EN-US usa catálogo estático versionado.
-- A Academia permanece disponível em PT-BR e é omitida da experiência EN-US.
-- A Demo mantém 68 cenários e resultados versionados, com execução demonstrativa sem chamada ao Core durante o uso público.
+- A Academia e a Demo de agentes existem só em PT-BR e ficam fora do menu na experiência EN-US.
+- A Demo mantém 68 exemplos e resultados próprios do Site, sem chamada ao Core. Exemplos em `src/lib/demo-scenarios.ts`, rótulos em `src/lib/demo-result-labels.ts`, resultados em `src/lib/core-demo-golden-results.generated.ts`.
+- Ao mudar qualquer texto da Demo, rode `npm run qa:demo-results`: ele barra rótulo sem tradução, termo interno, campo vazio e palavra sem acento.
 - A publicação vigente usa o adaptador Node de produção; `npm run preview` não é o caminho canônico deste repositório.
 
 ## Roadmap documental

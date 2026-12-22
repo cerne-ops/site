@@ -6,10 +6,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useI18n } from "@/lib/i18n";
 
 const DEMO_INTRO_KEY = "cerneops:demo-intro-seen:v1";
 
 export function DemoIntroModal() {
+  const { isEnglish } = useI18n();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -39,7 +41,7 @@ export function DemoIntroModal() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
+    <Dialog open={open && !isEnglish} onOpenChange={handleOpenChange}>
       <DialogContent
         data-testid="demo-intro-modal"
         className="max-w-xl overflow-hidden rounded-2xl border-border bg-surface-elevated p-0"
