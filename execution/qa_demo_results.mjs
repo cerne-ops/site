@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { checkDemoMath } from "./qa_demo_contas.mjs";
 import {
   hasMeaningfulResultValue as meaningful,
   hasResultLabel,
@@ -22,6 +23,10 @@ async function readGeneratedArray(relativePath, exportName) {
   }
   return JSON.parse(source.slice(start + prefix.length, end + 1));
 }
+
+const contas = JSON.parse(
+  await readFile(path.join(root, "execution/qa_demo_contas.json"), "utf8"),
+);
 
 function markdownShape(output) {
   const fenceCount = (output.match(/```/g) || []).length;
@@ -111,7 +116,7 @@ const accentedWords = (
 const plain = (word) => word.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const missingAccent = new Map(accentedWords.map((w) => [plain(w), w]));
 const internalTerm =
-  /\b(?:gateway[\w-]*|schema|snapshot|structured_\w+|\w+_v\d+|undefined|\[object Object\])\b|\bas (?:const|[A-Z]\w+)\b|["']\s+as\s/;
+  /\b(?:gateway[\w-]*|schema|snapshot|structured_\w+|\w+_v\d+|undefined|\[object Object\])\b|\bas const\b|["']\s+as\s/;
 const englishLabel =
   /\b(?:Activity|Agenda Item|Analysis|Audience|Base Dates|Candidate|Case|Channels|Company|Context|Coverage|Criteria|Current|Custom|Date|Default|Description|Desired|Details?|Documents?|Employees|Expected|Expenses|Experience|Exposed|Files?|Financial|Fix|Glossary|Goal|Input|Items?|Job|Legal|Mode|Name|Notes|Objectives?|Owner|Parameters|Participants|Payroll|Period|Pillars|Place|Provided|Question|Reference|Remove|Report|Required|Resumes|Revenue|Rigor of|Role|Rules?|Scope|Score|Sources?|Suggest|Target|Tax|Text|Title|Tone|Transcript|Type|Unit|Value|Weights)\b/;
 
@@ -199,6 +204,8 @@ for (const snapshot of snapshots) {
   const checksum = createHash("sha256").update(output).digest("hex");
   if (snapshot.checksum && checksum !== snapshot.checksum)
     errors.push(`Checksum divergente: ${snapshot.agentCode}.`);
+  for (const error of checkDemoMath(output, contas[snapshot.agentCode]))
+    errors.push(`${snapshot.agentCode}: ${error}`);
   let parsed;
   try {
     parsed = JSON.parse(output);
