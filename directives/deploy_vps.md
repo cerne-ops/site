@@ -31,6 +31,8 @@ Para funcionalidades server-side de contato/email, o processo `cerne-site` deve 
 Nunca imprimir esses valores em logs ou no chat. Validar apenas presenca/ausencia.
 O `server.mjs` carrega o arquivo `.env` do checkout de producao e preserva variaveis ja injetadas no ambiente do processo.
 
+Variaveis `VITE_*` (hoje `VITE_GTM_ID`) entram na versao no momento do build. Ao montar a versao fora de `/opt/cerne/site`, criar antes o atalho `.env` apontando para `/opt/cerne/site/.env`; sem ele o build passa, mas o site sobe sem o Google Tag Manager. Foi o que aconteceu na `0.S1.34`, de 22/12/2026 12:28 a 15:12. A copia de retorno tambem precisa desse atalho, por causa do `RESEND_*`.
+
 ## Regra critica
 Mesmo que o repositorio contenha `wrangler.jsonc` ou artefatos Cloudflare, nao assumir deploy por Wrangler/Cloudflare sem validar a topologia ativa. A producao atual do Site responde via Nginx no VPS.
 
@@ -88,8 +90,11 @@ pm2 save --force
    - `curl -sSI https://cerneops.com.br`
    - `curl -sSI https://cerneops.com.br/planos/trial`
    - `curl -sSI https://cerneops.com.br/planos/boost`
-7. Confirmar conteudo alterado da entrega atual com buscas especificas.
-8. Quando a entrega envolver email/contato, executar teste real controlado de envio e confirmar recebimento.
+7. Confirmar que o Google Tag Manager esta na pagina, antes da troca e depois dela:
+   - `curl -sS --compressed https://cerneops.com.br | grep -ac googletagmanager.com`
+   - Esperado: 1 ou mais.
+8. Confirmar conteudo alterado da entrega atual com buscas especificas.
+9. Quando a entrega envolver email/contato, executar teste real controlado de envio e confirmar recebimento.
 
 ## Rollback
 Se o smoke falhar:
