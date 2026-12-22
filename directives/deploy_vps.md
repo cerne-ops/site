@@ -91,7 +91,7 @@ pm2 save --force
    - `curl -sSI https://cerneops.com.br/planos/trial`
    - `curl -sSI https://cerneops.com.br/planos/boost`
 7. Confirmar que o Google Tag Manager esta na pagina, antes da troca e depois dela:
-   - `curl -sS --compressed https://cerneops.com.br | grep -c googletagmanager.com`
+   - `curl -sS --compressed https://cerneops.com.br | grep -ac googletagmanager.com`
    - Esperado: 1 ou mais.
 8. Confirmar conteudo alterado da entrega atual com buscas especificas.
 9. Quando a entrega envolver email/contato, executar teste real controlado de envio e confirmar recebimento.
