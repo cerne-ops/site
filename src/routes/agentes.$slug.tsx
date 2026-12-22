@@ -265,8 +265,8 @@ function AgentPageRoute() {
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                   {en
-                    ? "Public indexable page with agent SEO content, operational description, and direction to CerneOps plans."
-                    : "Página pública indexável com conteúdo SEO do agente, descrição operacional e direcionamento para os planos CerneOps."}
+                    ? "See what this agent does, when it helps, and how to try it in your company."
+                    : "Veja o que este agente faz, em que situações ajuda e como testar na sua empresa."}
                 </p>
                 <a
                   href="/agentes-cerneops"

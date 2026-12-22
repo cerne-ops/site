@@ -15,14 +15,18 @@ export function DemoIntroModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (window.location.pathname === "/demo") return;
+    const isDemo = () => window.location.pathname.startsWith("/demo");
+    if (isDemo()) return;
+    const show = () => {
+      if (!isDemo()) setOpen(true);
+    };
 
     try {
       if (window.localStorage.getItem(DEMO_INTRO_KEY)) return;
-      const timer = window.setTimeout(() => setOpen(true), 700);
+      const timer = window.setTimeout(show, 700);
       return () => window.clearTimeout(timer);
     } catch {
-      const timer = window.setTimeout(() => setOpen(true), 700);
+      const timer = window.setTimeout(show, 700);
       return () => window.clearTimeout(timer);
     }
   }, []);

@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -240,6 +240,26 @@ for (const snapshot of snapshots) {
   }
   stats.archetypes[classify(parsed, output)] += 1;
 }
+
+const agentsDir = path.join(root, "Agentes");
+const pageNames = new Set();
+for (const file of await readdir(agentsDir)) {
+  const page = await readFile(path.join(agentsDir, file), "utf8");
+  const name = page.match(/^agent_name:\s*"([^"]+)"/m)?.[1];
+  if (!name) continue;
+  pageNames.add(name);
+  if (/dor do cliente|indexável|conteúdo SEO/i.test(page))
+    errors.push(`Texto interno na página do agente: ${file}.`);
+}
+for (const scenario of scenarios)
+  if (!pageNames.has(scenario.title))
+    errors.push(`Demo sem link direto: ${scenario.title}.`);
+const highlights = await readFile(
+  path.join(root, "src/lib/demo-highlights.ts"),
+  "utf8",
+);
+for (const [, name] of highlights.matchAll(/^ {2}"([^"]+)": \{/gm))
+  if (!pageNames.has(name)) errors.push(`Resumo sem agente: ${name}.`);
 
 if (errors.length) {
   console.error("QA dos resultados DEMO falhou:");

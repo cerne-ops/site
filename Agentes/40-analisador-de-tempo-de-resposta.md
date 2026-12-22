@@ -18,7 +18,7 @@ keywords:
 
 # Analisador de Tempo de Resposta: IA para análise em empresas
 
-## Introdução com dor do cliente
+## Quando este agente ajuda
 
 Empresas pequenas e médias convivem diariamente com processos que parecem simples, mas consomem tempo, atenção e energia de pessoas qualificadas. No caso de análise, a rotina costuma envolver coleta de informações, leitura de documentos, comparação de dados, organização de evidências e produção de uma entrega minimamente padronizada. Quando esse trabalho fica espalhado em mensagens, planilhas, PDFs, anotações e modelos antigos, a operação perde ritmo e a equipe passa a depender de esforço manual para manter a consistência.
 

@@ -15,6 +15,7 @@ import { Route as AgentesCerneopsRouteImport } from './routes/agentes-cerneops'
 import { Route as AcademiaRouteImport } from './routes/academia'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlanosSlugRouteImport } from './routes/planos.$slug'
+import { Route as DemoSlugRouteImport } from './routes/demo_.$slug'
 import { Route as AgentesSlugRouteImport } from './routes/agentes.$slug'
 import { Route as ApiContactSupraRouteImport } from './routes/api/contact/supra'
 
@@ -48,6 +49,11 @@ const PlanosSlugRoute = PlanosSlugRouteImport.update({
   path: '/planos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemoSlugRoute = DemoSlugRouteImport.update({
+  id: '/demo_/$slug',
+  path: '/demo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgentesSlugRoute = AgentesSlugRouteImport.update({
   id: '/agentes/$slug',
   path: '/agentes/$slug',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/porque': typeof PorqueRoute
   '/agentes/$slug': typeof AgentesSlugRoute
+  '/demo/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/porque': typeof PorqueRoute
   '/agentes/$slug': typeof AgentesSlugRoute
+  '/demo/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/porque': typeof PorqueRoute
   '/agentes/$slug': typeof AgentesSlugRoute
+  '/demo_/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/porque'
     | '/agentes/$slug'
+    | '/demo/$slug'
     | '/planos/$slug'
     | '/api/contact/supra'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/porque'
     | '/agentes/$slug'
+    | '/demo/$slug'
     | '/planos/$slug'
     | '/api/contact/supra'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/porque'
     | '/agentes/$slug'
+    | '/demo_/$slug'
     | '/planos/$slug'
     | '/api/contact/supra'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   PorqueRoute: typeof PorqueRoute
   AgentesSlugRoute: typeof AgentesSlugRoute
+  DemoSlugRoute: typeof DemoSlugRoute
   PlanosSlugRoute: typeof PlanosSlugRoute
   ApiContactSupraRoute: typeof ApiContactSupraRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demo_/$slug': {
+      id: '/demo_/$slug'
+      path: '/demo/$slug'
+      fullPath: '/demo/$slug'
+      preLoaderRoute: typeof DemoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/agentes/$slug': {
       id: '/agentes/$slug'
       path: '/agentes/$slug'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   PorqueRoute: PorqueRoute,
   AgentesSlugRoute: AgentesSlugRoute,
+  DemoSlugRoute: DemoSlugRoute,
   PlanosSlugRoute: PlanosSlugRoute,
   ApiContactSupraRoute: ApiContactSupraRoute,
 }

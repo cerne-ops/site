@@ -10,7 +10,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 | Produção | [`deploy_vps.md`](../directives/deploy_vps.md) | VPS + Nginx + PM2, processo `cerne-site` |
 | Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.34` no código e em produção |
 | Catálogo público | [`Agentes/README.md`](../Agentes/README.md) e `Agentes/*.md` | 68 páginas documentadas |
-| Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` publicada |
+| Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` e link direto `/demo/<agente>`, com os mesmos nomes de `/agentes/<agente>` |
 | Analytics | `docs/GTM_EVENTOS_CERNEOPS.md` e `src/lib/analytics.ts` | Eventos implementados; `purchase` depende de confirmação confiável |
 
 ## Estado atual do Site
@@ -20,6 +20,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 - A Academia e a Demo de agentes existem só em PT-BR e ficam fora do menu na experiência EN-US.
 - A Demo mantém 68 exemplos e resultados próprios do Site, sem chamada ao Core. Exemplos em `src/lib/demo-scenarios.ts`, rótulos em `src/lib/demo-result-labels.ts`, resultados em `src/lib/core-demo-golden-results.generated.ts`.
 - Ao mudar qualquer texto da Demo, rode `npm run qa:demo-results`: ele barra rótulo sem tradução, termo interno, campo vazio, palavra sem acento, dia da semana errado e conta que não fecha. As contas de cada agente ficam em `execution/qa_demo_contas.json`; ao mudar um número, atualize a conta.
+- O resumo no topo do resultado e o número do botão de WhatsApp da Demo ficam em `src/lib/demo-highlights.ts`. Sem número, o botão não aparece.
 - A publicação vigente usa o adaptador Node de produção; `npm run preview` não é o caminho canônico deste repositório.
 
 ## Roadmap documental
