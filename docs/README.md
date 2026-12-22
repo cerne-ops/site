@@ -8,7 +8,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 | --- | --- | --- |
 | Operação local | [`run_site_local.md`](../directives/run_site_local.md) e [`deploy_local_preview.md`](../directives/deploy_local_preview.md) | Desenvolvimento via Vite; validação do build via `server.mjs` |
 | Produção | [`deploy_vps.md`](../directives/deploy_vps.md) | VPS + Nginx + PM2, processo `cerne-site` |
-| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.35` no código; `0.S1.34` em produção |
+| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.35` no código e em produção |
 | Catálogo público | [`Agentes/README.md`](../Agentes/README.md) e `Agentes/*.md` | 68 páginas documentadas |
 | Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` e link direto `/demo/<agente>`, com os mesmos nomes de `/agentes/<agente>` |
 | Analytics | `docs/GTM_EVENTOS_CERNEOPS.md` e `src/lib/analytics.ts` | Eventos implementados; `purchase` depende de confirmação confiável |
