@@ -789,7 +789,7 @@ function ResultTable({
                 key={`${column}-${index}`}
                 role="columnheader"
                 scope="col"
-                className="px-3 py-2 font-medium sm:whitespace-nowrap"
+                className="px-2 py-2 font-medium sm:whitespace-nowrap sm:px-3"
               >
                 <InlineResultText text={column} />
               </th>
@@ -810,7 +810,7 @@ function ResultTable({
                 <td
                   key={index}
                   role="cell"
-                  className={`max-w-md whitespace-pre-wrap break-words px-3 py-2.5 align-top leading-6 text-foreground/80 sm:min-w-36 ${
+                  className={`max-w-md whitespace-pre-wrap break-words px-2 py-2.5 align-top leading-6 text-foreground/80 sm:min-w-28 sm:px-3 ${
                     stacked
                       ? `max-sm:block max-sm:max-w-none max-sm:py-1 ${index === 0 ? "max-sm:font-semibold max-sm:text-foreground" : ""}`
                       : ""
@@ -2041,7 +2041,12 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
                             </span>
                           </span>
                           <span className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
-                            {groupAgents.length} agentes
+                            <span>
+                              <span data-i18n-frozen="true">
+                                {groupAgents.length}
+                              </span>{" "}
+                              agentes
+                            </span>
                             {isOpen ? (
                               <ChevronUp className="h-4 w-4" />
                             ) : (
