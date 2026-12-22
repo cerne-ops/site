@@ -1042,7 +1042,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "customRules": "Extrair campos: data_emissao, cnpj_cpf_emissor, nome_emissor, valor_total, impostos_total, itens.\nNormalizar valores em BRL.\nClassificar categoria da despesa por contexto (material, serviço, transporte, utilidades, tributos, outros).\nSinalizar confiança baixa (< 0.85) em inconsistências.\n\nConteúdo legível dos documentos enviados (dados fictícios):\n\nDocumento 1: NF_001.pdf\nNota fiscal nº 001 | Emissão: 14/04/2026\nEmissor: Papelaria Modelo Fictícia Ltda. | CNPJ: 00.000.000/0001-00 (fictício)\n10 resmas de papel A4 a R$ 28,50 = R$ 285,00\n2 cartuchos de toner a R$ 189,90 = R$ 379,80\nImpostos informados na nota: R$ 119,66\nValor total: R$ 664,80\n\nDocumento 2: Recibo_Transporte_abril.jpg\nRecibo nº 045 | Data: 22/04/2026\nEmissor: Transportes Exemplo Fictícia | CNPJ: 00.000.000/0002-00 (fictício, últimos dígitos pouco nítidos)\nServiço: entrega de materiais em 22/04/2026\nValor total: R$ 180,00\nImpostos: não informados no recibo"
+      "customRules": "Extrair campos: data_emissao, cnpj_cpf_emissor, nome_emissor, valor_total, impostos_total, itens.\nNormalizar valores em BRL.\nClassificar categoria da despesa por contexto (material, serviço, transporte, utilidades, tributos, outros).\nSinalizar confiança baixa (< 0.85) em inconsistências.\n\nConteúdo legível dos documentos enviados (dados fictícios):\n\nDocumento 1: NF_001.pdf\nNota fiscal nº 001 | Emissão: 14/04/2026\nEmissor: Papelaria Modelo Fictícia Ltda. | CNPJ: 00.000.000/0001-00 (fictício)\n10 resmas de papel A4 a R$ 28,50 = R$ 285,00\n2 cartuchos de toner a R$ 189,90 = R$ 379,80\nImpostos informados na nota: R$ 119,66\nValor total: R$ 664,80\n\nDocumento 2: Recibo_Transporte_abril.jpg\nRecibo nº 045 | Data: 22/04/2026\nEmissor: Transportes Exemplo Fictícia | CNPJ: 11.111.111/0001-00 (fictício, últimos dígitos pouco nítidos)\nServiço: entrega de materiais em 22/04/2026\nValor total: R$ 180,00\nImpostos: não informados no recibo"
     },
     "kind": "custom"
   },
@@ -2212,7 +2212,7 @@ export const DEMO_SCENARIOS = [
     "values": {
       "guideData": "Guia fictícia 98765. Convênio Saúde Plus, plano executivo. Procedimento solicitado: ressonância de coluna lombar. Diagnóstico informado: lombalgia persistente. Data da guia 20/05/2026. Valor informado R$ 620,00. Número de autorização pendente.",
       "clinicalJustification": "Paciente com dor lombar persistente há 6 semanas, sem melhora com medidas iniciais. Profissional informa necessidade de exame para avaliação complementar.",
-      "payerRules": "Regra interna conhecida: exames de imagem exigem autorização prévia, pedido médico com CID e justificativa clínica. Conferir carência e frequência."
+      "payerRules": "Regra interna conhecida: exames de imagem exigem autorização prévia, pedido médico com indicação clínica e justificativa do profissional. Conferir carência e frequência."
     },
     "kind": "definition"
   },
