@@ -15,7 +15,7 @@ export const DEMO_HIGHLIGHTS: Record<
  * Número de WhatsApp em que a Cerne atende, só com dígitos e código do país.
  * Vazio: o botão não aparece.
  */
-const DEMO_WHATSAPP_NUMBER = "";
+const DEMO_WHATSAPP_NUMBER = "5512997171887";
 
 export function getDemoWhatsappUrl(agentName: string) {
   if (!DEMO_WHATSAPP_NUMBER) return null;
