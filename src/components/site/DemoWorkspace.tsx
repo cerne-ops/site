@@ -238,7 +238,7 @@ function createDemoResult(
   return {
     title: `${agent.title}: resultado da demonstração`,
     reviewNotice:
-      "Exemplo ilustrativo, com dados fictícios. Revise antes de qualquer uso operacional.",
+      "Exemplo ilustrativo, com dados fictícios e resultado revisado. Revise antes de qualquer uso operacional.",
     inputReference: fields.map(({ label, value }) => ({ label, value })),
     output: golden.output,
     structuredResult:
@@ -1109,7 +1109,7 @@ function splitMarkdownTableRow(line: string) {
     .replace(/^\|/, "")
     .replace(/\|$/, "")
     .split("|")
-    .map((cell) => cell.trim());
+    .map((cell) => cell.trim().replace(/\s*<br\s*\/?>\s*/gi, "\n"));
 }
 
 function isMarkdownTableHeader(line: string) {
@@ -1138,9 +1138,12 @@ function plainHeading(text: string) {
 function parseMarkdownBlocks(output: string): MarkdownBlock[] {
   const lines = output
     .replace(/\r/g, "")
-    .replace(/<br\s*\/?>/gi, "\n")
     .replace(/ {2,}\n/g, "\n\n")
-    .split("\n");
+    .split("\n")
+    .flatMap((line) =>
+      // Em tabela, <br> quebra a linha dentro da célula, não a tabela.
+      line.trim().startsWith("|") ? [line] : line.split(/<br\s*\/?>/i),
+    );
   const blocks: MarkdownBlock[] = [];
   let index = 0;
 
@@ -2025,8 +2028,8 @@ export function DemoWorkspace() {
                     <div className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-4 text-sm leading-relaxed text-amber-100">
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                       <p>
-                        Demonstração simulando uma análise real do Agente IA
-                        Especialista.
+                        Exemplo ilustrativo de uma análise do agente, com dados
+                        fictícios e resultado revisado.
                       </p>
                     </div>
 
@@ -2071,8 +2074,7 @@ export function DemoWorkspace() {
                         Resultado do agente
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">
-                        Demonstração simulando uma análise real do Agente IA
-                        Especialista.
+                        {result.reviewNotice}
                       </p>
                     </div>
                     <button

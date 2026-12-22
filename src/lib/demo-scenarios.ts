@@ -123,7 +123,7 @@ export const DEMO_SCENARIOS = [
     ],
     "values": {
       "surveyContext": "Pesquisa fictícia de clima do 1º semestre de 2026 com 118 respostas anonimizadas. Escala de 1 a 5 para liderança, comunicação, carreira, ferramentas e bem-estar.",
-      "surveyData": "Média geral 3,7/5. Liderança 3,2; comunicação 3,1; carreira 2,9; ferramentas 3,8; bem-estar 3,6. Comentários anonimizados indicam dúvidas sobre plano de carreira, elogios ao suporte entre pares e preocupação com sobrecarga em dois times.",
+      "surveyData": "Média geral 3,3/5. Liderança 3,2; comunicação 3,1; carreira 2,9; ferramentas 3,8; bem-estar 3,6. Comentários anonimizados indicam dúvidas sobre plano de carreira, elogios ao suporte entre pares e preocupação com sobrecarga em dois times.",
       "analysisFocus": "Gerar leitura agregada por tema, evitar identificação de pessoas, destacar riscos de viés e sugerir ações revisáveis por RH e lideranças."
     },
     "kind": "definition"
@@ -260,7 +260,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "denialStatement": "Convênio fictício VidaSaude. Lote 45890. Item glosado: taxa de sala R$ 400,00 por motivo ausência de justificativa. Item glosado: material cirúrgico R$ 150,00 por quantidade divergente.",
+      "denialStatement": "Convênio fictício VidaSaúde. Lote 45890. Item glosado: taxa de sala R$ 400,00 por motivo ausência de justificativa. Item glosado: material cirúrgico R$ 150,00 por quantidade divergente.",
       "evidenceData": "Evidência textual: guia assinada informa procedimento ambulatorial. Evolução descreve observação por 4 horas. Registro de enfermagem está completo para primeira e segunda hora, mas incompleto nas horas finais.",
       "appealRules": "Prazo de recurso: 30 dias. Usar linguagem administrativa objetiva. Separar glosa devida, indevida e pendente de evidência."
     },
@@ -440,7 +440,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "salesHistory": "Categoria Eletrônicos: Jan 70, Fev 74, Mar 92, Abr 95, Mai 110, Jun 96, Jul 90, Ago 106, Set 97, Out 101, Nov 138, Dez 142 nos anos 2024 e 2025. Categoria Climatização tem pico em Jan/Fev e queda em Jun/Jul.",
+      "salesHistory": "Categoria Eletrônicos, média mensal de 2024 e 2025 em unidades: Jan 70, Fev 74, Mar 92, Abr 95, Mai 110, Jun 96, Jul 90, Ago 106, Set 97, Out 101, Nov 138, Dez 142. Categoria Climatização tem pico em Jan/Fev e queda em Jun/Jul.",
       "eventsContext": "Eventos conhecidos: Dia das Mães em maio, Dia dos Pais em agosto, Black Friday em novembro, Natal em dezembro. Houve ruptura parcial de estoque em novembro de 2025 para notebooks.",
       "analysisSettings": "Agrupar por categoria, sensibilidade média, tratar eventos como hipóteses e evitar conclusões definitivas sobre compras futuras."
     },
@@ -570,10 +570,10 @@ export const DEMO_SCENARIOS = [
     "values": {
       "companyProfile": "Empresa de serviços de tecnologia em SP, CNAE 6201-5/01, 18 colaboradores e dois sócios.",
       "revenue": "Receita bruta dos últimos 12 meses: R$ 2.180.000,00. Projeção próximo ano: R$ 2.650.000,00.",
-      "expenses": "Despesas operacionais anuais informadas: R$ 840.000,00. Margem operacional estimada: 22% antes de impostos.",
+      "expenses": "Despesas operacionais anuais informadas, sem a folha: R$ 940.400,00. Margem operacional: 22% antes de impostos.",
       "payroll": "Folha anual informada: R$ 760.000,00, incluindo encargos estimados conforme dados internos.",
       "currentRegime": "Regime atual: Simples Nacional. A empresa quer avaliar se deve permanecer ou comparar com Lucro Presumido.",
-      "regimes": "Comparar Simples Nacional, Lucro Presumido e Lucro Real apenas como simulação preliminar.",
+      "regimes": "Comparar Simples Nacional, Lucro Presumido e Lucro Real apenas como simulação preliminar. Premissas informadas para a conta: Simples com limite anual de R$ 4.800.000,00, Anexo III quando o Fator R é de pelo menos 28% e faixa de R$ 1.800.000,01 a R$ 3.600.000,00 com alíquota de 21% e dedução de R$ 125.640,00. Presumido com base de 32%, IRPJ de 15%, adicional de 10% sobre a base anual acima de R$ 240.000,00, CSLL de 9%, PIS de 0,65% e COFINS de 3%. Lucro Real com IRPJ, adicional e CSLL iguais sobre o lucro, PIS/COFINS de 9,25% sem créditos. ISS de 5% no Presumido e no Real. Contribuição previdenciária patronal fora da conta.",
       "constraints": "Não emitir parecer definitivo. Indicar lacunas para contador revisar fator R, anexos, sublimites e atividades vedadas."
     },
     "kind": "custom"
@@ -655,7 +655,7 @@ export const DEMO_SCENARIOS = [
     ],
     "values": {
       "rules": "Toda oferta deve informar prazo de validade e condição principal.\nNão usar promessa de resultado garantido.\nDepoimentos exigem registro de autorização.\nQuando a regra depender de leitura visual real, marcar como \"não avaliável\" e pedir revisão humana.",
-      "context": "Campanha B2B para redes sociais em junho. Público: gestores de pequenas empresas. Revisão final será feita por marketing e jurídico."
+      "context": "Campanha B2B para redes sociais em junho. Público: gestores de pequenas empresas. Revisão final será feita por marketing e jurídico.\n\nArquivos enviados, com descrição e observação da equipe:\n1) banner_lancamento_1080x1080.png | Instagram Feed | Banner de lançamento com desconto de 20%. Observação: texto promocional precisa incluir validade da oferta.\n2) story_depoimento_cliente.png | Instagram Stories | Depoimento de cliente com nome e cargo. Observação: revisar autorização de uso de imagem e depoimento.\n3) capa_linkedin_relatorio.png | LinkedIn | Capa com o título \"Relatório executivo de produtividade\". Observação: manter tom consultivo e evitar promessa de resultado garantido."
     },
     "kind": "custom"
   },
@@ -786,7 +786,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "criteria": "Priorizar menor preço total com prazo de entrega até 7 dias.\nConsiderar impostos e frete no custo final.\nPreferir condição de pagamento mínima de 30 dias.",
+      "criteria": "Priorizar menor preço total com prazo de entrega até 7 dias.\nConsiderar impostos e frete no custo final. Os preços informados já incluem impostos.\nPreferir condição de pagamento mínima de 30 dias.",
       "manualInput": "Fornecedor A\n- Item: Caixa organizadora 50L\n- Quantidade: 20\n- Preço unitário: R$ 115,00\n- Frete: R$ 0,00\n- Prazo entrega: 5 dias\n- Pagamento: 30 dias\n\nFornecedor B\n- Item: Caixa organizadora 50L\n- Quantidade: 20\n- Preço unitário: R$ 109,00\n- Frete: R$ 180,00\n- Prazo entrega: 3 dias\n- Pagamento: 15 dias\n\nFornecedor C\n- Item: Caixa organizadora 50L\n- Quantidade: 20\n- Preço unitário: R$ 112,00\n- Frete: R$ 50,00\n- Prazo entrega: 7 dias\n- Pagamento: 45 dias"
     },
     "kind": "custom"
@@ -817,7 +817,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "manualStatement": "2026-04-20;PIX CLIENTE ALFA;2500.00;crédito\n2026-04-20;PAGAMENTO FORNECEDOR XPTO;-1500.00;débito\n2026-04-21;SAQUE 24H AG 1234;-200.00;débito",
+      "manualStatement": "Saldo inicial em 20/04/2026: R$ 3.200,00\n2026-04-20;PIX CLIENTE ALFA;2500.00;crédito\n2026-04-20;PAGAMENTO FORNECEDOR XPTO;-1500.00;débito\n2026-04-21;SAQUE 24H AG 1234;-200.00;débito",
       "manualRules": "PIX CLIENTE=Recebimentos\nFORNECEDOR=Fornecedores\nSAQUE=Retirada de Caixa",
       "suggestCategories": "Sim",
       "ignoreLowValue": "Sim"
@@ -889,12 +889,12 @@ export const DEMO_SCENARIOS = [
       "validationRigor": "Médio",
       "nationality": "Brasileira",
       "candidateName": "Maria Eduarda Almeida Santos",
-      "candidateCpf": "529.982.247-25",
+      "candidateCpf": "000.000.000-00",
       "birthDate": "17/08/1994",
       "expectedStartDate": "20/05/2026",
       "role": "Assistente Administrativo",
       "candidateEmail": "maria.eduarda.exemplo@empresa.com.br",
-      "documentsText": "DOCUMENTO: RG / Documento de identificação com foto\nNome: Maria Eduarda Almeida Santos\nRG: 45.789.123-4 SSP/SP\nCPF: 529.982.247-25\nData de nascimento: 17/08/1994\nData de emissão: 12/03/2022\nValidade: indeterminada\n\nDOCUMENTO: CPF\nNome: Maria Eduarda Almeida Santos\nCPF: 529.982.247-25\nSituação cadastral: regular\n\nDOCUMENTO: Comprovante de residência\nTitular: Maria Eduarda Almeida Santos\nEndereço: Rua das Acácias, 120, Apto 42, São Paulo/SP\nCompetência: 04/2026\nData de emissão: 18/04/2026\n\nDOCUMENTO: ASO - Exame admissional\nNome: Maria Eduarda Almeida Santos\nCPF: 529.982.247-25\nCargo: Assistente Administrativo\nResultado: apta\nData do exame: 30/04/2026\n\nDOCUMENTO: Dados bancários\nNome: Maria Eduarda Almeida Santos\nBanco: 341 - Itaú\nAgência: 1234\nConta: 98765-4",
+      "documentsText": "DOCUMENTO: RG / Documento de identificação com foto\nNome: Maria Eduarda Almeida Santos\nRG: 45.789.123-4 SSP/SP\nCPF: 000.000.000-00\nData de nascimento: 17/08/1994\nData de emissão: 12/03/2022\nValidade: indeterminada\n\nDOCUMENTO: CPF\nNome: Maria Eduarda Almeida Santos\nCPF: 000.000.000-00\nSituação cadastral: regular\n\nDOCUMENTO: Comprovante de residência\nTitular: Maria Eduarda Almeida Santos\nEndereço: Rua das Acácias, 120, Apto 42, São Paulo/SP\nCompetência: 04/2026\nData de emissão: 18/04/2026\n\nDOCUMENTO: ASO - Exame admissional\nNome: Maria Eduarda Almeida Santos\nCPF: 000.000.000-00\nCargo: Assistente Administrativo\nResultado: apta\nData do exame: 30/04/2026\n\nDOCUMENTO: Dados bancários\nNome: Maria Eduarda Almeida Santos\nBanco: 000 - Banco Exemplo\nAgência: 1234\nConta: 98765-4",
       "customRequirements": "Checklist obrigatório para admissão CLT:\n- Documento de identificação com foto (RG, CNH ou RNE)\n- CPF regular\n- Comprovante de residência emitido nos últimos 3 meses\n- ASO admissional com resultado apto\n- Dados bancários em nome do candidato\n\nCritérios de aceite:\n- Todos os documentos devem pertencer à mesma pessoa.\n- Comprovante de residência deve ter emissão/competência dentro de 3 meses.\n- ASO deve estar apto e coerente com o cargo informado."
     },
     "kind": "custom"
@@ -1042,7 +1042,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "customRules": "Extrair campos: data_emissao, cnpj_cpf_emissor, nome_emissor, valor_total, impostos_total, itens.\nNormalizar valores em BRL.\nClassificar categoria da despesa por contexto (material, serviço, transporte, utilidades, tributos, outros).\nSinalizar confiança baixa (< 0.85) em inconsistências."
+      "customRules": "Extrair campos: data_emissao, cnpj_cpf_emissor, nome_emissor, valor_total, impostos_total, itens.\nNormalizar valores em BRL.\nClassificar categoria da despesa por contexto (material, serviço, transporte, utilidades, tributos, outros).\nSinalizar confiança baixa (< 0.85) em inconsistências.\n\nConteúdo legível dos documentos enviados (dados fictícios):\n\nDocumento 1: NF_001.pdf\nNota fiscal nº 001 | Emissão: 14/04/2026\nEmissor: Papelaria Modelo Fictícia Ltda. | CNPJ: 00.000.000/0001-00 (fictício)\n10 resmas de papel A4 a R$ 28,50 = R$ 285,00\n2 cartuchos de toner a R$ 189,90 = R$ 379,80\nImpostos informados na nota: R$ 119,66\nValor total: R$ 664,80\n\nDocumento 2: Recibo_Transporte_abril.jpg\nRecibo nº 045 | Data: 22/04/2026\nEmissor: Transportes Exemplo Fictícia | CNPJ: 00.000.000/0002-00 (fictício, últimos dígitos pouco nítidos)\nServiço: entrega de materiais em 22/04/2026\nValor total: R$ 180,00\nImpostos: não informados no recibo"
     },
     "kind": "custom"
   },
@@ -1191,7 +1191,7 @@ export const DEMO_SCENARIOS = [
     ],
     "values": {
       "workInfo": "Obra fictícia Torre Norte, pavimento 4, data 26/05/2026. Equipe informada: 6 instaladores drywall, 2 eletricistas, 1 encarregado. Clima sem impacto informado.",
-      "dailyNotes": "Executada montagem de guias e montantes na sala 401. Recebidos 120 chapas de drywall, conferir nota fiscal. Interferência: passagem elétrica pendente no corredor. Sem acidente informado. Foto 1 descrita: estrutura sala 401 iniciada.",
+      "dailyNotes": "Executada montagem de guias e montantes na sala 401. Recebidas 120 chapas de drywall, conferir nota fiscal. Interferência: passagem elétrica pendente no corredor. Sem acidente informado. Foto 1 descrita: estrutura sala 401 iniciada.",
       "nextDayPlanning": "Planejar fechamento parcial de paredes após liberação elétrica. Conferir estoque de parafusos e fita. Registrar pendência da passagem elétrica antes de avançar."
     },
     "kind": "definition"
@@ -1227,11 +1227,11 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "employees": "Nome,Cargo,Departamento,Carga semanal,Disponibilidade,Restrições\nAna Ribeiro,Atendente,Loja,36h,segunda a sábado 08:00-14:00,não trabalha domingos\nBruno Lima,Atendente,Loja,36h,segunda a sábado 14:00-20:00,folga preferencial quarta\nCarla Mendes,Supervisora,Loja,40h,segunda a sexta 09:00-18:00,pode cobrir sábado pela manhã\nDiego Santos,Atendente,Loja,30h,terça a domingo 16:00-22:00,indisponível quinta\nElisa Rocha,Atendente,Loja,30h,sexta a domingo 10:00-22:00,preferência por finais de semana",
-      "rules": "Período de maior movimento: sexta a domingo.\nCobertura mínima: 2 atendentes por turno e 1 supervisão em horário comercial.\nEvitar alocar colaborador em dois turnos no mesmo dia.\nSinalizar qualquer descanso insuficiente, hora extra potencial ou restrição não atendida.\nPrioridade: cobertura e distribuição equilibrada, com validação final do RH/DP.",
+      "employees": "Nome,Cargo,Departamento,Carga semanal,Disponibilidade,Restrições\nAna Ribeiro,Atendente,Loja,36h,segunda a sábado 08:00-14:00,não trabalha domingos\nBruno Lima,Atendente,Loja,36h,segunda a domingo 14:00-20:00,folga preferencial quarta\nCarla Mendes,Supervisora,Loja,40h,segunda a sexta 09:00-18:00 com 1h de intervalo,pode cobrir sábado pela manhã\nDiego Santos,Atendente,Loja,30h,terça a domingo 16:00-22:00,indisponível quinta\nElisa Rocha,Atendente,Loja,30h,quarta a domingo 10:00-22:00,preferência por finais de semana\nFábio Nunes,Atendente,Loja,36h,terça a domingo 08:00-14:00,não trabalha segundas\nGabriela Costa,Atendente,Loja,36h,segunda a domingo 08:00-20:00,folga preferencial quinta\nHugo Martins,Atendente,Loja,36h,segunda a domingo 14:00-22:00,folga preferencial quinta",
+      "rules": "Período de maior movimento: sexta a domingo.\nCobertura mínima: 2 atendentes por turno e 1 supervisão em horário comercial (segunda a sexta, 09:00-18:00).\nEvitar alocar colaborador em dois turnos no mesmo dia.\nSinalizar qualquer descanso insuficiente, hora extra potencial ou restrição não atendida.\nPrioridade: cobertura e distribuição equilibrada, com validação final do RH/DP.",
       "startDate": "01/06/2026",
       "endDate": "07/06/2026",
-      "coverage": "Manhã 08:00-14:00, Tarde 14:00-20:00, Noite 16:00-22:00 quando houver demanda."
+      "coverage": "Manhã 08:00-14:00 e Tarde 14:00-20:00 todos os dias. Noite 16:00-22:00 quando houver demanda: terça, quarta e de sexta a domingo."
     },
     "kind": "custom"
   },
@@ -1298,8 +1298,8 @@ export const DEMO_SCENARIOS = [
     "values": {
       "taxType": "IRPJ estimado",
       "period": "05/2026",
-      "companyInfo": "Cerne Comércio Ltda | CNPJ 12.345.678/0001-90 | Lucro Presumido | SP",
-      "calculationData": "Empresa: Cerne Comércio Ltda\nCNPJ: 12.345.678/0001-90\nRegime informado: Lucro Presumido\nPeríodo de apuração: 05/2026\nTributo: IRPJ estimado para conferência\nBase informada: R$ 185.000,00\nAlíquota informada pela contabilidade: 15%\nAdicional informado: R$ 1.250,00\nMulta: R$ 0,00\nJuros: R$ 0,00\nObservação: validar código de receita e vencimento no sistema oficial antes de preencher a guia.",
+      "companyInfo": "Cerne Comércio Ltda | CNPJ 12.345.678/0001-90 | Lucro Real, estimativa mensal | SP",
+      "calculationData": "Empresa: Cerne Comércio Ltda\nCNPJ: 12.345.678/0001-90\nRegime informado: Lucro Real, com estimativa mensal\nPeríodo de apuração: 05/2026\nTributo: IRPJ estimado para conferência\nBase de cálculo estimada do mês: R$ 185.000,00\nAlíquota informada pela contabilidade: 15%\nAdicional informado: R$ 16.500,00 (10% sobre a parcela da base acima de R$ 20.000,00 no mês)\nVencimento informado: 30/06/2026\nMulta: R$ 0,00\nJuros: R$ 0,00\nObservação: validar código de receita e vencimento no sistema oficial antes de preencher a guia.",
       "reviewRules": "Conferir código de receita, vencimento e valores no sistema oficial antes do preenchimento. Revisão obrigatória por contador responsável."
     },
     "kind": "custom"
@@ -1377,7 +1377,7 @@ export const DEMO_SCENARIOS = [
       "area": "Contratos empresariais",
       "legalQuestion": "Quais são os fundamentos e riscos para rescisão motivada de contrato de serviços recorrentes diante de atrasos sucessivos?",
       "caseFacts": "Cliente: empresa de tecnologia contratante de serviços recorrentes.\nContrato assinado em 10/02/2025 com prazo inicial de 24 meses.\nCláusula de rescisão prevê aviso prévio de 60 dias e multa proporcional de 20% sobre parcelas vincendas.\nFornecedor atrasou entregas críticas em março, abril e maio de 2026.\nHouve notificação extrajudicial enviada em 08/05/2026 com pedido de saneamento em 10 dias.\nO fornecedor respondeu reconhecendo atraso, mas atribuiu à dependência de informações do cliente.\nObjetivo: avaliar caminhos de rescisão motivada, riscos de multa e documentos adicionais para decisão.",
-      "providedMaterial": "Trecho contratual informado pelo usuário:\n- Cláusula 8.2: descumprimento material não sanado em 10 dias permite rescisão por justa causa.\n- Cláusula 9.1: multa por rescisão imotivada será proporcional ao saldo contratual.\nMaterial de apoio informado pelo usuário:\n- Notificação extrajudicial de 08/05/2026.\n- E-mails de acompanhamento com cronograma revisado.\n- Ata de reunião de 17/05/2026 com reconhecimento de pendências.",
+      "providedMaterial": "Trecho contratual informado pelo usuário:\n- Cláusula 8.2: descumprimento material não sanado em 10 dias permite rescisão por justa causa.\n- Cláusula 9.1: multa por rescisão imotivada será proporcional ao saldo contratual.\nMaterial de apoio informado pelo usuário:\n- Notificação extrajudicial de 08/05/2026.\n- E-mails de acompanhamento com cronograma revisado.\n- Ata de reunião de 15/05/2026 com reconhecimento de pendências.",
       "reviewConstraints": "Não usar bases externas. Tratar citações como material informado pelo usuário. Destacar lacunas documentais e revisar com advogado responsável antes de qualquer notificação ou decisão."
     },
     "kind": "custom"
@@ -1447,7 +1447,7 @@ export const DEMO_SCENARIOS = [
       "owner": "Coordenação de suporte",
       "targetDate": "30/06/2026",
       "constraints": "Sem contratação imediata; limite de R$ 6 mil mensais para automação e treinamento.",
-      "context": "Problema: aumento do tempo médio de resposta no suporte B2B.\nMeta atual: responder 95% dos chamados críticos em até 4 horas úteis.\nResultado atual: 84% dentro do SLA nas últimas 4 semanas.\nCausas levantadas: triagem manual, falta de base de conhecimento atualizada e fila concentrada em dois analistas sênior.\nRestrições: sem contratação imediata; orçamento mensal disponível de R$ 6 mil para automação e treinamento.\nPrazo alvo: recuperar SLA até o fim de junho.\nRecursos: coordenador de suporte, dois analistas sênior, três analistas júnior e apoio parcial de produto."
+      "context": "Problema: aumento do tempo médio de resposta no suporte B2B.\nMeta atual: responder 95% dos chamados críticos em até 4 horas úteis.\nResultado atual: 84% dentro do SLA nas últimas 4 semanas.\nCausas levantadas: triagem manual, falta de base de conhecimento atualizada e fila concentrada em dois analistas seniores.\nRestrições: sem contratação imediata; orçamento mensal disponível de R$ 6 mil para automação e treinamento.\nPrazo alvo: recuperar SLA até o fim de junho.\nRecursos: coordenador de suporte, dois analistas seniores, três analistas juniores e apoio parcial de produto."
     },
     "kind": "custom"
   },
@@ -1523,7 +1523,7 @@ export const DEMO_SCENARIOS = [
       "clientName": "Mariana Ribeiro",
       "companyName": "Clínica Vida Plena",
       "clientContext": "A Clínica Vida Plena possui duas unidades em Belo Horizonte e quer reduzir faltas em consultas, melhorar o acompanhamento de pacientes recorrentes e organizar campanhas de retorno.\n\nHoje a equipe comercial e recepção usam WhatsApp, planilhas e lembretes manuais, o que gera retrabalho e perda de oportunidades.\n\nA decisão será tomada pela diretora administrativa e pelo sócio médico, com foco em implantação rápida, segurança dos dados e clareza no retorno esperado.",
-      "offerDetails": "Implantação de uma solução de CRM e automação de relacionamento para clínicas, incluindo funil de atendimento, lembretes automatizados, campanhas de reativação e painel gerencial.\n\nA proposta deve destacar redução de faltas, padronização do atendimento, visão de indicadores e ganho de produtividade da equipe.\n\nCondições comerciais: contrato anual, implantação em até 21 dias, treinamento remoto e suporte mensal incluso.",
+      "offerDetails": "Implantação de uma solução de CRM e automação de relacionamento para clínicas, incluindo funil de atendimento, lembretes automatizados, campanhas de reativação e painel gerencial.\n\nA proposta deve destacar redução de faltas, padronização do atendimento, visão de indicadores e ganho de produtividade da equipe.\n\nCondições comerciais: contrato anual, implantação em até 21 dias corridos após a assinatura, treinamento remoto e suporte mensal incluso.\n\nInvestimento: implantação de R$ 6.900,00, paga na assinatura, e 12 mensalidades de R$ 1.800,00. A primeira mensalidade vence 30 dias após a assinatura. Proposta válida por 30 dias corridos.\n\nSegurança dos dados: acesso por perfil de usuário e regras de tratamento de dados conforme a LGPD descritas no contrato.",
       "itemsText": "Diagnóstico operacional - Mapeamento dos fluxos atuais de atendimento, agenda, retorno e reativação de pacientes.\nConfiguração do CRM - Cadastro de etapas, responsáveis, campos personalizados, automações e modelos de comunicação.\nCampanhas de reativação - Segmentação de pacientes inativos e criação de jornadas de contato por perfil.\nTreinamento da equipe - Duas sessões remotas para recepção, coordenação e gestão.\nSuporte mensal - Acompanhamento de indicadores, ajustes finos e apoio operacional por 12 meses.",
       "templateText": "Modelo padrão da empresa:\n1. Abertura consultiva com contexto do cliente.\n2. Objetivos do projeto e desafios identificados.\n3. Solução proposta em linguagem simples e comercial.\n4. Escopo, investimento, condições de pagamento e validade.\n5. Próximos passos claros, com convite para aprovação e início do projeto.\nTom de voz: profissional, próximo, objetivo e persuasivo, sem exageros."
     },
@@ -1671,7 +1671,7 @@ export const DEMO_SCENARIOS = [
       "taxRegime": "Lucro Presumido, empresa de serviços em SP.",
       "sources": "Relatório mensal de faturamento, resumo de compras, relatório de retenções e conciliação de notas emitidas.",
       "financialData": "Receita bruta informada: R$ 185.000,00.\nServiços tributados: R$ 172.000,00.\nCancelamentos: R$ 3.500,00.\nRetenções informadas: PIS R$ 1.100,00, COFINS R$ 5.080,00, CSLL R$ 1.850,00.\nCompras e despesas com documentos pendentes: R$ 24.700,00.",
-      "taxParameters": "CNAE informado: 6201-5/01. Parâmetros e alíquotas devem ser conferidos pela contabilidade antes de entrega oficial.",
+      "taxParameters": "CNAE informado: 6201-5/01. Parâmetros e alíquotas devem ser conferidos pela contabilidade antes de entrega oficial. Premissas informadas para a estimativa: regime cumulativo, PIS 0,65%, COFINS 3,00%, CSLL retida 1,00%; entrega até o 10º dia útil do 2º mês subsequente.",
       "notes": "Não transmitir declaração. Preparar checklist de revisão e campos ausentes para o responsável fiscal."
     },
     "kind": "custom"
@@ -1700,8 +1700,8 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "formulaAndPortion": "Granola 1 kg: aveia 500 g, mel 180 g, castanha 120 g, uva passa 100 g, coco 60 g, óleo 40 g. Rendimento final 920 g. Porção pretendida 40 g.",
-      "nutritionData": "Dados nutricionais disponíveis são estimativas internas por ingrediente. Energia e macros precisam revisão. Não há laudo laboratorial.",
+      "formulaAndPortion": "Granola 1 kg: aveia 500 g, mel 180 g, castanha 120 g, uva passa 100 g, coco 60 g, óleo 40 g. Rendimento final 920 g. Porção pretendida 40 g. Processo informado: tostagem, sem adição de conservantes.",
+      "nutritionData": "Estimativas internas por porção de 40 g: carboidratos 23 g, açúcares totais 11 g, açúcares adicionados 6,4 g (mel), proteínas 4,2 g, gorduras totais 7,8 g, saturadas 2,4 g, trans 0 g, fibras 3,1 g, sódio 8 mg. Não há laudo laboratorial; energia e macros precisam de revisão.\nPremissas de cálculo informadas (conferir com nutricionista): 4 kcal/g para carboidratos e proteínas, 9 kcal/g para gorduras, 2 kcal/g para fibras; 1 kcal = 4,2 kJ. Valores diários: 2.000 kcal, carboidratos 300 g, açúcares adicionados 50 g, proteínas 50 g, gorduras totais 65 g, saturadas 20 g, fibras 25 g, sódio 2.000 mg. Limites para alerta frontal, por 100 g: açúcares adicionados 15 g e saturadas 6 g.",
       "labelWarnings": "Contém aveia e castanhas. Pode conter amendoim. Avaliar glúten conforme fornecedor. Revisão por nutricionista obrigatória."
     },
     "kind": "definition"
@@ -1760,7 +1760,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "inventoryValidity": "Iogurte lote A: 48 un, validade 02/07/2026, custo R$ 3,20, giro 12 un/dia. Frango desfiado lote B: 8 kg, validade 30/06/2026, aberto em 27/06, uso médio 3 kg/dia.",
+      "inventoryValidity": "Data de referência: 28/06/2026, estoque no início do dia. Iogurte lote A: 48 un, validade 02/07/2026, custo R$ 3,20, giro 12 un/dia. Frango desfiado lote B: 8 kg, validade 30/06/2026, custo R$ 28,00/kg, aberto em 27/06, uso médio 3 kg/dia.",
       "salesAndProductionPlan": "Produção de wraps amanhã usa 5 kg de frango. Promoção permitida para itens com 2 dias de validade, desde que não estejam vencidos.",
       "validityRules": "FEFO obrigatório. Produto vencido não pode ser vendido. Descarte precisa registro e aprovação do gerente."
     },
@@ -1835,8 +1835,8 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "inventoryAndDemand": "Farinha 35 kg em estoque, consumo médio 8 kg/dia, produção planejada 420 pães e 60 bolos. Ovos 14 dúzias, consumo 4 dúzias/dia. Leite 24 L, consumo 9 L/dia.",
-      "validitySuppliers": "Fornecedor A entrega em 2 dias, lote mínimo farinha 25 kg. Leite vence em 5 dias. Ovos vencem em 12 dias. Orçamento semanal R$ 1.800.",
+      "inventoryAndDemand": "Farinha 35 kg em estoque, consumo médio 8 kg/dia, produção planejada 420 pães e 60 bolos. Ovos 14 dúzias, consumo 4 dúzias/dia. Leite 24 L, consumo 9 L/dia. Premissas informadas: a produção planejada é o total da semana (7 dias) e substitui o consumo médio de farinha; 100 g de farinha por pão e 300 g por bolo.",
+      "validitySuppliers": "Fornecedor A entrega farinha, ovos e leite em 2 dias, lote mínimo farinha 25 kg. Leite vence em 5 dias. Ovos vencem em 12 dias. Orçamento semanal R$ 1.800. Leite novo também chega com 5 dias de validade. Preços informados: farinha R$ 8,00/kg, leite R$ 6,00/L, ovos R$ 16,00/dúzia.",
       "purchaseRules": "Manter estoque de segurança de 2 dias, reduzir perda por validade e sinalizar itens críticos antes de recomendar compra."
     },
     "kind": "definition"
@@ -1862,9 +1862,9 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "pointsInput": "Rua A, 120 - Centro - Curitiba/PR | janela: 09:00-10:00 | prioridade: alta\nAv. B, 455 - Batel - Curitiba/PR | janela: 10:30-12:00 | prioridade: média\nRua C, 88 - Água Verde - Curitiba/PR | janela: 13:00-15:00 | prioridade: alta\nRua D, 1020 - Portão - Curitiba/PR | janela: 15:30-17:30 | prioridade: baixa",
+      "pointsInput": "Rua A, 120 - Centro - Curitiba/PR | janela: 09:00-10:00 | prioridade: alta | carga: 120 kg\nAv. B, 455 - Batel - Curitiba/PR | janela: 10:30-12:00 | prioridade: média | carga: 90 kg\nRua C, 88 - Água Verde - Curitiba/PR | janela: 13:00-15:00 | prioridade: alta | carga: 150 kg\nRua D, 1020 - Portão - Curitiba/PR | janela: 15:30-17:30 | prioridade: baixa | carga: 60 kg",
       "fleetInput": "VAN_01 | capacidade: 900kg | início: 08:00 | fim: 18:00 | depósito: Rua X, 10 - Curitiba/PR\nMOTO_03 | capacidade: 80kg | início: 08:00 | fim: 17:00 | depósito: Rua X, 10 - Curitiba/PR",
-      "rulesInput": "Evitar vias com restrição para caminhões.\nPriorizar entregas de alta prioridade no período da manhã.\nTempo médio de parada por ponto: 15 minutos."
+      "rulesInput": "Evitar vias com restrição para caminhões.\nPriorizar entregas de alta prioridade no período da manhã.\nTempo médio de parada por ponto: 15 minutos.\nData da rota: 10/06/2026.\nEstimativas informadas por trecho: depósito até Rua A 8,3 km e 42 min; Rua A até Av. B 4,2 km e 17 min; Av. B até Rua C 3,8 km e 18 min; Rua C até Rua D 5,6 km e 23 min; Rua D até depósito 7,1 km e 32 min.\nCustos informados: R$ 1,50 por km e R$ 30,00 por hora."
     },
     "kind": "custom"
   },
@@ -1914,8 +1914,8 @@ export const DEMO_SCENARIOS = [
       "channels": "Instagram Feed, Instagram Stories, LinkedIn",
       "period": "01/06/2026 a 14/06/2026, com 3 publicações por semana e stories de apoio.",
       "tone": "Consultivo, direto, prático e confiável.",
-      "pillars": "Educação: dicas práticas de produtividade para pequenas empresas.\nProva social: bastidores, depoimentos autorizados e aprendizados de clientes sem promessa garantida.\nOferta: apresentar o Plano Pro com foco em rotina operacional.\nRelacionamento: perguntas para gerar conversa com gestores.",
-      "constraints": "Evitar promessas absolutas. Toda oferta deve incluir condição principal e convite para diagnóstico."
+      "pillars": "Educação: dicas práticas de produtividade para pequenas empresas.\nProva social: bastidores, depoimentos autorizados e aprendizados de clientes sem promessa garantida.\nOferta: apresentar o Plano Pro com foco em rotina operacional (centralização de informações, automação de rotinas repetitivas e visibilidade de pendências).\nRelacionamento: perguntas para gerar conversa com gestores.",
+      "constraints": "Evitar promessas absolutas. Toda oferta deve incluir condição principal e convite para diagnóstico. Condição principal: Plano Pro para empresas com equipe de 3 a 15 pessoas, após diagnóstico gratuito de 30 minutos."
     },
     "kind": "custom"
   },
@@ -1943,8 +1943,8 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "dailyDemand": "Produzir 180 marmitas até 11h, 60 saladas até 10h, 40 bolos individuais até 15h. Pedido corporativo de 80 marmitas sai às 10h30.",
-      "capacityStock": "Equipe: 3 cozinheiros e 2 auxiliares. Forno comporta 8 formas por ciclo. Arroz suficiente para 220 porções, frango vence amanhã, salada tem validade de 1 dia.",
+      "dailyDemand": "Produzir 180 marmitas até 11h, 60 saladas até 10h, 40 bolos individuais até 15h. Pedido corporativo de 80 marmitas, incluído nas 180, sai às 10h30. Dos 40 bolos, 8 são sem glúten.",
+      "capacityStock": "Equipe: 3 cozinheiros e 2 auxiliares. Forno comporta 8 formas por ciclo. Arroz suficiente para 220 porções, frango vence amanhã, salada tem validade de 1 dia. Premissas informadas: turno das 6h às 15h, montagem de 2 marmitas por minuto com a equipe completa, 1 bolo por forma e 30 minutos por ciclo de forno.",
       "planningRules": "Priorizar itens com entrega cedo e ingredientes com validade curta. Separar preparo com glúten e sem glúten."
     },
     "kind": "definition"
@@ -1996,7 +1996,7 @@ export const DEMO_SCENARIOS = [
     ],
     "values": {
       "criteriaText": "ICP prioritário: empresas B2B de tecnologia, logística ou serviços profissionais com 50 a 500 colaboradores.\nDar mais peso para decisores comerciais, financeiros e operacionais com dor clara de automação, redução de retrabalho ou aumento de produtividade.\nPriorizar leads vindos de indicação, formulário do site, demo solicitada ou interação recente com materiais comerciais.\nReduzir prioridade quando houver apenas curiosidade inicial, cargo sem poder de decisão ou ausência de urgência declarada.",
-      "freeText": "Lead 1\nNome: Ana Beatriz Rocha\nE-mail: ana.rocha@alphatech.com.br\nTelefone: (11) 98877-1122\nEmpresa: AlphaTech Sistemas\nCargo: Diretora Comercial\nSetor: Tecnologia B2B\nOrigem: Solicitou demo no site\nObservações: Empresa com 180 colaboradores, equipe comercial em expansão e necessidade declarada de priorizar oportunidades com IA ainda neste trimestre.\n\nLead 2\nNome: Marcos Vinicius Prado\nE-mail: marcos.prado@varejomax.com.br\nTelefone: (21) 97766-4421\nEmpresa: VarejoMax\nCargo: Coordenador de Marketing\nSetor: Varejo\nOrigem: Baixou material educativo\nObservações: Demonstrou interesse inicial, mas ainda está comparando soluções e não informou prazo de contratação.\n\nLead 3\nNome: Camila Souza\nE-mail: camila.souza@email.com\nTelefone: (31) 96655-7788\nEmpresa: Autônoma\nCargo: Consultora independente\nSetor: Consultoria\nOrigem: Mensagem em rede social\nObservações: Busca entender preços para uso individual e não possui equipe comercial estruturada."
+      "freeText": "Lead 1\nNome: Ana Beatriz Rocha\nE-mail: ana.rocha@alphatech.exemplo.com.br\nTelefone: (11) 98877-1122\nEmpresa: AlphaTech Sistemas\nCargo: Diretora Comercial\nSetor: Tecnologia B2B\nOrigem: Solicitou demo no site\nObservações: Empresa com 180 colaboradores, equipe comercial em expansão e necessidade declarada de priorizar oportunidades com IA ainda neste trimestre.\n\nLead 2\nNome: Marcos Vinicius Prado\nE-mail: marcos.prado@varejomax.exemplo.com.br\nTelefone: (21) 97766-4421\nEmpresa: VarejoMax\nCargo: Coordenador de Marketing\nSetor: Varejo\nOrigem: Baixou material educativo\nObservações: Demonstrou interesse inicial, mas ainda está comparando soluções e não informou prazo de contratação.\n\nLead 3\nNome: Camila Souza\nE-mail: camila.souza@email.com\nTelefone: (31) 96655-7788\nEmpresa: Autônoma\nCargo: Consultora independente\nSetor: Consultoria\nOrigem: Mensagem em rede social\nObservações: Busca entender preços para uso individual e não possui equipe comercial estruturada."
     },
     "kind": "custom"
   },
@@ -2062,11 +2062,11 @@ export const DEMO_SCENARIOS = [
     ],
     "values": {
       "jobTitle": "Analista de Departamento Pessoal",
-      "jobDescription": "Empresa de serviços B2B em crescimento busca Analista de Departamento Pessoal para atuar em admissão, rescisão, férias, ponto eletrônico, benefícios e suporte aos gestores. A pessoa será responsável por conferir documentos admissionais, alimentar sistemas de folha, acompanhar prazos legais e apoiar a comunicação com colaboradores. A vaga exige rotina presencial híbrida, organização, sigilo com dados sensíveis e boa comunicação com áreas internas.",
+      "jobDescription": "Empresa de serviços B2B em crescimento busca Analista de Departamento Pessoal para atuar em admissão, rescisão, férias, ponto eletrônico, benefícios e suporte aos gestores. A pessoa será responsável por conferir documentos admissionais, alimentar sistemas de folha, acompanhar prazos legais e apoiar a comunicação com colaboradores. A vaga exige rotina híbrida, organização, sigilo com dados sensíveis e boa comunicação com áreas internas.",
       "required": "Experiência comprovada em Departamento Pessoal.\nConhecimento em admissão, rescisão, férias, folha de pagamento e controle de ponto.\nDomínio de Excel ou Google Sheets para controles operacionais.\nConhecimento básico de eSocial, DCTFWeb e prazos trabalhistas.\nBoa comunicação, organização e atenção a detalhes.",
       "desired": "Experiência com sistema Domínio, Sênior ou similar.\nVivência em empresas de serviços ou consultorias.\nConhecimento em benefícios corporativos e atendimento a colaboradores.\nNoções de indicadores de RH e auditoria documental.",
       "resumes": "CURRÍCULO 1 - Mariana Lopes\nE-mail: mariana.lopes@email.com\nExperiência: 4 anos em Departamento Pessoal, atuando com admissões, rescisões, férias, folha mensal, benefícios e controle de ponto para empresa com 180 colaboradores. Utiliza Excel avançado, sistema Domínio e acompanha eventos do eSocial. Formação: Tecnóloga em Gestão de Recursos Humanos. Pontos fortes: organizada, boa comunicação com colaboradores e histórico de redução de pendências documentais.\n\n---\n\nCURRÍCULO 2 - Bruno Almeida\nE-mail: bruno.almeida@email.com\nExperiência: 2 anos como assistente administrativo com apoio ao RH. Realizou controle de ponto, arquivo de documentos, atendimento a colaboradores e lançamentos simples de benefícios. Pouca experiência com rescisão e folha. Formação: cursando Administração. Pontos fortes: disponibilidade imediata, perfil analítico e facilidade com planilhas.\n\n---\n\nCURRÍCULO 3 - Camila Ferreira\nE-mail: camila.ferreira@email.com\nExperiência: 6 anos em Departamento Pessoal em consultoria contábil, atendendo múltiplos clientes. Forte vivência em admissão, rescisão, férias, folha, eSocial, DCTFWeb e atendimento a fiscalizações. Conhece sistemas Sênior e Domínio. Formação: Bacharel em Ciências Contábeis. Pontos fortes: autonomia, profundidade técnica e experiência em alto volume.",
-      "weightsMode": "Padrão",
+      "weightsMode": "Padrão: experiência 40%, habilidades técnicas 30%, formação 20%, aderência ao perfil 10%",
       "minExperience": "3",
       "expectedEducation": "Graduação",
       "minScore": "70",
@@ -2155,7 +2155,7 @@ export const DEMO_SCENARIOS = [
       "place": "Sala online - Operações",
       "participants": "Marina Costa, Rafael Lima, Camila Torres",
       "agenda": "1. Revisar atraso do cliente Alfa\n2. Definir responsáveis por comunicação e estoque\n3. Registrar próximos passos e prazo de acompanhamento",
-      "transcript": "Reunião semanal de operações - 22/05/2026\nMarina abriu a reunião revisando o atraso de 12 pedidos do cliente Alfa.\nRafael explicou que o gargalo principal foi a conferência manual de estoque.\nDecidiu-se migrar a conferência do lote Alfa para o painel de ruptura até sexta-feira.\nCamila ficará responsável por enviar comunicado ao cliente com novo prazo até 23/05.\nA equipe também alinhou que toda divergência acima de 3 itens deve virar ticket no mesmo dia.\nPróxima reunião sugerida para 29/05/2026 às 10h."
+      "transcript": "Reunião semanal de operações - 22/05/2026\nMarina abriu a reunião revisando o atraso de 12 pedidos do cliente Alfa.\nRafael explicou que o gargalo principal foi a conferência manual de estoque.\nDecidiu-se migrar a conferência do lote Alfa para o painel de ruptura até sexta-feira, 29/05.\nCamila ficará responsável por enviar comunicado ao cliente com novo prazo até segunda-feira, 25/05.\nA equipe também alinhou que toda divergência acima de 3 itens deve virar chamado no mesmo dia.\nPróxima reunião sugerida para 29/05/2026 às 10h."
     },
     "kind": "custom"
   },
@@ -2242,7 +2242,7 @@ export const DEMO_SCENARIOS = [
       }
     ],
     "values": {
-      "nfeData": "NFe: 55890\nEmissor: Distribuidora Alfa Ltda\nCNPJ emissor: 23.456.789/0001-10\nValor produtos: R$ 15.250,00\nFrete: R$ 200,00\nValor total: R$ 15.450,00\nItens:\n- Notebook Pro 14 | 10 un | R$ 800,00 | total R$ 8.000,00\n- Monitor 27 | 50 un | R$ 105,00 | total R$ 5.250,00\n- Cabo USB-C | 40 un | R$ 50,00 | total R$ 2.000,00",
+      "nfeData": "NFe: 55890\nEmissor: Distribuidora Alfa Ltda\nCNPJ emissor: 23.456.789/0001-10 (fictício)\nValor produtos: R$ 15.250,00\nFrete: R$ 200,00\nValor total: R$ 15.450,00\nItens:\n- Notebook Pro 14 | 10 un | R$ 800,00 | total R$ 8.000,00\n- Monitor 27 | 50 un | R$ 105,00 | total R$ 5.250,00\n- Cabo USB-C | 40 un | R$ 50,00 | total R$ 2.000,00",
       "orderData": "Pedido: PC-1045\nFornecedor negociado: Distribuidora Alfa Ltda\nFrete negociado: CIF por conta do fornecedor\nValor total negociado: R$ 14.500,00\nItens:\n- Notebook Pro 14 | 10 un | R$ 800,00 | total R$ 8.000,00\n- Monitor 27 | 50 un | R$ 100,00 | total R$ 5.000,00\n- Cabo USB-C | 30 un | R$ 50,00 | total R$ 1.500,00",
       "toleranceRules": "Divergências de valor acima de R$ 50,00 ou quantidade diferente devem ir para revisão humana. Frete divergente exige validação do comprador.",
       "reviewContext": "Conferência antes de liberar pagamento ao fornecedor. Não tomar decisão automática; registrar recomendação para financeiro e compras."
