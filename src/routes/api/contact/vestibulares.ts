@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { criarLimite, lerCadastro, type Cadastro } from "@/lib/lista-espera";
+import { incluirPedido } from "@/lib/vestibulares-conexao";
 
 const AVISO_PARA = "contato@cerneops.com.br";
 const TAMANHO_MAXIMO = 8 * 1024;
 const ESPERA_MS = 20_000;
 
 const podeEnviar = criarLimite(5, 10 * 60 * 1000);
-
-type ResultadoPlanilha = "novo" | "repetido" | "falhou";
 
 export const Route = createFileRoute("/api/contact/vestibulares")({
   server: {
@@ -34,12 +33,12 @@ export const Route = createFileRoute("/api/contact/vestibulares")({
         const lido = lerCadastro(dados);
         if ("erro" in lido) return erro(lido.erro, 400);
 
-        const planilha = await gravarNaPlanilha(lido.cadastro);
-        if (planilha === "repetido") return Response.json({ ok: true });
+        const lista = await incluirPedido(lido.cadastro);
+        if (lista === "repetido") return Response.json({ ok: true });
 
-        // Se a planilha falhar, o aviso leva o cadastro e nada se perde.
-        const avisou = await avisar(lido.cadastro, planilha === "novo");
-        if (planilha === "falhou" && !avisou) {
+        // Se a lista falhar, o aviso leva o cadastro e nada se perde.
+        const avisou = await avisar(lido.cadastro, lista === "novo");
+        if (lista === "falhou" && !avisou) {
           return erro("Não foi possível enviar agora.", 502);
         }
         return Response.json({ ok: true });
@@ -48,39 +47,7 @@ export const Route = createFileRoute("/api/contact/vestibulares")({
   },
 });
 
-async function gravarNaPlanilha(
-  cadastro: Cadastro,
-): Promise<ResultadoPlanilha> {
-  const url = (process.env.VESTIBULARES_LISTA_URL || "").trim();
-  const chave = (process.env.VESTIBULARES_LISTA_CHAVE || "").trim();
-  if (!url || !chave) {
-    console.warn("[site/contact/vestibulares] planilha não configurada");
-    return "falhou";
-  }
-
-  try {
-    const resposta = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chave, ...cadastro }),
-      signal: AbortSignal.timeout(ESPERA_MS),
-    });
-    // O Google responde 200 até quando o script falha: vale o conteúdo.
-    const retorno = JSON.parse(await resposta.text()) as {
-      ok?: boolean;
-      repetido?: boolean;
-    };
-    if (retorno.ok !== true) throw new Error("recusado");
-    return retorno.repetido ? "repetido" : "novo";
-  } catch (falha) {
-    console.warn("[site/contact/vestibulares] planilha falhou", {
-      motivo: falha instanceof Error ? falha.name : "desconhecido",
-    });
-    return "falhou";
-  }
-}
-
-async function avisar(cadastro: Cadastro, naPlanilha: boolean) {
+async function avisar(cadastro: Cadastro, naLista: boolean) {
   const apiKey = (process.env.RESEND_API_KEY || "").trim();
   const from = (
     process.env.RESEND_FROM_EMAIL ||
@@ -105,13 +72,13 @@ async function avisar(cadastro: Cadastro, naPlanilha: boolean) {
         from,
         to: [AVISO_PARA],
         reply_to: cadastro.email,
-        subject: naPlanilha
+        subject: naLista
           ? "Vestibulares: novo nome na lista de espera"
-          : "Vestibulares: cadastro FORA da planilha, incluir à mão",
+          : "Vestibulares: cadastro FORA da lista, atender à mão",
         text: [
-          naPlanilha
-            ? "Novo cadastro na lista de espera do Vestibulares."
-            : "A planilha não respondeu. Inclua este cadastro à mão.",
+          naLista
+            ? "Novo pedido no Admin, em Vestibulares > Lista de espera."
+            : "O Vestibulares não respondeu e este pedido não entrou na lista do Admin. Gere o código em Vestibulares > Alunos e envie à pessoa.",
           "",
           `Nome: ${cadastro.nome}`,
           `E-mail: ${cadastro.email}`,

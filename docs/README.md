@@ -8,7 +8,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 | --- | --- | --- |
 | Operação local | [`run_site_local.md`](../directives/run_site_local.md) e [`deploy_local_preview.md`](../directives/deploy_local_preview.md) | Desenvolvimento via Vite; validação do build via `server.mjs` |
 | Produção | [`deploy_vps.md`](../directives/deploy_vps.md) | VPS + Nginx + PM2, processo `cerne-site` |
-| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.36` no código e em produção desde 28/12/2026 |
+| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.37` no código; `0.S1.36` em produção até a próxima publicação |
 | Catálogo público | [`Agentes/README.md`](../Agentes/README.md) e `Agentes/*.md` | 68 páginas documentadas |
 | Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` e link direto `/demo/<agente>`, com os mesmos nomes de `/agentes/<agente>` |
 | Analytics | `docs/GTM_EVENTOS_CERNEOPS.md` e `src/lib/analytics.ts` | Eventos implementados; `purchase` depende de confirmação confiável |
@@ -37,7 +37,7 @@ Não há macroentrega funcional futura aprovada registrada neste repositório. O
 ## Documentos vigentes
 
 - [`GTM_EVENTOS_CERNEOPS.md`](GTM_EVENTOS_CERNEOPS.md): contrato de eventos e configuração de GTM/GA4.
-- [`LISTA_DE_ESPERA_VESTIBULARES.md`](LISTA_DE_ESPERA_VESTIBULARES.md): formulário, planilha do Google e como ligar.
+- [`LISTA_DE_ESPERA_VESTIBULARES.md`](LISTA_DE_ESPERA_VESTIBULARES.md): formulário, lista no Admin e como ligar.
 - [`directives/README.md`](../directives/README.md): índice de SOPs operacionais.
 - [`execution/README.md`](../execution/README.md): índice dos comandos determinísticos.
 - [`Agentes/README.md`](../Agentes/README.md): índice das páginas públicas dos Agentes CerneOps.
