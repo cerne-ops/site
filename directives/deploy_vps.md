@@ -27,6 +27,7 @@ Para funcionalidades server-side de contato/email, o processo `cerne-site` deve 
 
 - `RESEND_API_KEY`
 - `RESEND_FROM_EMAIL` ou `RESEND_FROM`
+- `VESTIBULARES_LISTA_URL` e `VESTIBULARES_LISTA_CHAVE` (ver [lista de espera](../docs/LISTA_DE_ESPERA_VESTIBULARES.md))
 
 Nunca imprimir esses valores em logs ou no chat. Validar apenas presenca/ausencia.
 O `server.mjs` carrega o arquivo `.env` do checkout de producao e preserva variaveis ja injetadas no ambiente do processo.

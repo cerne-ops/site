@@ -27,6 +27,7 @@ const paths = [
   "/academia",
   "/demo",
   "/agentes-cerneops",
+  "/produtos/vestibulares",
   "/planos/trial",
   "/planos/start",
   "/planos/boost",

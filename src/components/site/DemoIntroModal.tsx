@@ -15,10 +15,12 @@ export function DemoIntroModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const isDemo = () => window.location.pathname.startsWith("/demo");
-    if (isDemo()) return;
+    // O convite da Demo não aparece na própria Demo nem na página do Vestibulares.
+    const isSkipped = () =>
+      /^\/(demo|produtos\/vestibulares)(\/|$)/.test(window.location.pathname);
+    if (isSkipped()) return;
     const show = () => {
-      if (!isDemo()) setOpen(true);
+      if (!isSkipped()) setOpen(true);
     };
 
     try {

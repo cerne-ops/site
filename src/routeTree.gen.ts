@@ -14,9 +14,11 @@ import { Route as DemoRouteImport } from './routes/demo'
 import { Route as AgentesCerneopsRouteImport } from './routes/agentes-cerneops'
 import { Route as AcademiaRouteImport } from './routes/academia'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ProdutosVestibularesRouteImport } from './routes/produtos.vestibulares'
 import { Route as PlanosSlugRouteImport } from './routes/planos.$slug'
 import { Route as DemoSlugRouteImport } from './routes/demo_.$slug'
 import { Route as AgentesSlugRouteImport } from './routes/agentes.$slug'
+import { Route as ApiContactVestibularesRouteImport } from './routes/api/contact/vestibulares'
 import { Route as ApiContactSupraRouteImport } from './routes/api/contact/supra'
 
 const PorqueRoute = PorqueRouteImport.update({
@@ -44,6 +46,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProdutosVestibularesRoute = ProdutosVestibularesRouteImport.update({
+  id: '/produtos/vestibulares',
+  path: '/produtos/vestibulares',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosSlugRoute = PlanosSlugRouteImport.update({
   id: '/planos/$slug',
   path: '/planos/$slug',
@@ -57,6 +64,11 @@ const DemoSlugRoute = DemoSlugRouteImport.update({
 const AgentesSlugRoute = AgentesSlugRouteImport.update({
   id: '/agentes/$slug',
   path: '/agentes/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactVestibularesRoute = ApiContactVestibularesRouteImport.update({
+  id: '/api/contact/vestibulares',
+  path: '/api/contact/vestibulares',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiContactSupraRoute = ApiContactSupraRouteImport.update({
@@ -74,7 +86,9 @@ export interface FileRoutesByFullPath {
   '/agentes/$slug': typeof AgentesSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
+  '/produtos/vestibulares': typeof ProdutosVestibularesRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
+  '/api/contact/vestibulares': typeof ApiContactVestibularesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -85,7 +99,9 @@ export interface FileRoutesByTo {
   '/agentes/$slug': typeof AgentesSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
+  '/produtos/vestibulares': typeof ProdutosVestibularesRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
+  '/api/contact/vestibulares': typeof ApiContactVestibularesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -97,7 +113,9 @@ export interface FileRoutesById {
   '/agentes/$slug': typeof AgentesSlugRoute
   '/demo_/$slug': typeof DemoSlugRoute
   '/planos/$slug': typeof PlanosSlugRoute
+  '/produtos/vestibulares': typeof ProdutosVestibularesRoute
   '/api/contact/supra': typeof ApiContactSupraRoute
+  '/api/contact/vestibulares': typeof ApiContactVestibularesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -110,7 +128,9 @@ export interface FileRouteTypes {
     | '/agentes/$slug'
     | '/demo/$slug'
     | '/planos/$slug'
+    | '/produtos/vestibulares'
     | '/api/contact/supra'
+    | '/api/contact/vestibulares'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -121,7 +141,9 @@ export interface FileRouteTypes {
     | '/agentes/$slug'
     | '/demo/$slug'
     | '/planos/$slug'
+    | '/produtos/vestibulares'
     | '/api/contact/supra'
+    | '/api/contact/vestibulares'
   id:
     | '__root__'
     | '/'
@@ -132,7 +154,9 @@ export interface FileRouteTypes {
     | '/agentes/$slug'
     | '/demo_/$slug'
     | '/planos/$slug'
+    | '/produtos/vestibulares'
     | '/api/contact/supra'
+    | '/api/contact/vestibulares'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,7 +168,9 @@ export interface RootRouteChildren {
   AgentesSlugRoute: typeof AgentesSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
   PlanosSlugRoute: typeof PlanosSlugRoute
+  ProdutosVestibularesRoute: typeof ProdutosVestibularesRoute
   ApiContactSupraRoute: typeof ApiContactSupraRoute
+  ApiContactVestibularesRoute: typeof ApiContactVestibularesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -184,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/produtos/vestibulares': {
+      id: '/produtos/vestibulares'
+      path: '/produtos/vestibulares'
+      fullPath: '/produtos/vestibulares'
+      preLoaderRoute: typeof ProdutosVestibularesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos/$slug': {
       id: '/planos/$slug'
       path: '/planos/$slug'
@@ -205,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgentesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/contact/vestibulares': {
+      id: '/api/contact/vestibulares'
+      path: '/api/contact/vestibulares'
+      fullPath: '/api/contact/vestibulares'
+      preLoaderRoute: typeof ApiContactVestibularesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/contact/supra': {
       id: '/api/contact/supra'
       path: '/api/contact/supra'
@@ -224,7 +264,9 @@ const rootRouteChildren: RootRouteChildren = {
   AgentesSlugRoute: AgentesSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
   PlanosSlugRoute: PlanosSlugRoute,
+  ProdutosVestibularesRoute: ProdutosVestibularesRoute,
   ApiContactSupraRoute: ApiContactSupraRoute,
+  ApiContactVestibularesRoute: ApiContactVestibularesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

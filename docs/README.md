@@ -8,7 +8,7 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 | --- | --- | --- |
 | Operação local | [`run_site_local.md`](../directives/run_site_local.md) e [`deploy_local_preview.md`](../directives/deploy_local_preview.md) | Desenvolvimento via Vite; validação do build via `server.mjs` |
 | Produção | [`deploy_vps.md`](../directives/deploy_vps.md) | VPS + Nginx + PM2, processo `cerne-site` |
-| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.35` no código e em produção |
+| Versão pública | `src/lib/release.ts` e meta `cerneops-site-version` | `0.S1.36` no código; `0.S1.35` em produção até a próxima publicação |
 | Catálogo público | [`Agentes/README.md`](../Agentes/README.md) e `Agentes/*.md` | 68 páginas documentadas |
 | Demo | `src/components/site/DemoWorkspace.tsx` e artefatos gerados em `src/lib/` | Rota `/demo` e link direto `/demo/<agente>`, com os mesmos nomes de `/agentes/<agente>` |
 | Analytics | `docs/GTM_EVENTOS_CERNEOPS.md` e `src/lib/analytics.ts` | Eventos implementados; `purchase` depende de confirmação confiável |
@@ -16,8 +16,9 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 ## Estado atual do Site
 
 - Rotas principais confirmadas em produção: `/`, `/demo`, `/planos/trial`, `/planos/boost` e `/academia`.
+- `/produtos/vestibulares` apresenta o CerneOps Vestibulares; `/vestibulares` é a aplicação, servida por outro projeto.
 - PT-BR é o idioma padrão e EN-US usa catálogo estático versionado.
-- A Academia e a Demo de agentes existem só em PT-BR e ficam fora do menu na experiência EN-US.
+- A Academia, a Demo de agentes e a página do Vestibulares existem só em PT-BR e ficam fora do menu na experiência EN-US.
 - A Demo mantém 68 exemplos e resultados próprios do Site, sem chamada ao Core. Exemplos em `src/lib/demo-scenarios.ts`, rótulos em `src/lib/demo-result-labels.ts`, resultados em `src/lib/core-demo-golden-results.generated.ts`.
 - Ao mudar qualquer texto da Demo, rode `npm run qa:demo-results`: ele barra rótulo sem tradução, termo interno, campo vazio, palavra sem acento, dia da semana errado e conta que não fecha. As contas de cada agente ficam em `execution/qa_demo_contas.json`; ao mudar um número, atualize a conta.
 - O resumo no topo do resultado e o número do botão de WhatsApp da Demo ficam em `src/lib/demo-highlights.ts`. Sem número, o botão não aparece.
@@ -36,6 +37,7 @@ Não há macroentrega funcional futura aprovada registrada neste repositório. O
 ## Documentos vigentes
 
 - [`GTM_EVENTOS_CERNEOPS.md`](GTM_EVENTOS_CERNEOPS.md): contrato de eventos e configuração de GTM/GA4.
+- [`LISTA_DE_ESPERA_VESTIBULARES.md`](LISTA_DE_ESPERA_VESTIBULARES.md): formulário, planilha do Google e como ligar.
 - [`directives/README.md`](../directives/README.md): índice de SOPs operacionais.
 - [`execution/README.md`](../execution/README.md): índice dos comandos determinísticos.
 - [`Agentes/README.md`](../Agentes/README.md): índice das páginas públicas dos Agentes CerneOps.
