@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite dev",
     "qa:demo-results": "node execution/qa_demo_results.mjs",
+    "qa:lista-espera": "node execution/qa_lista_espera.mjs",
     "build": "node execution/generate_sitemap.mjs && vite build",
     "build:dev": "vite build --mode development",
     "start": "node server.mjs",

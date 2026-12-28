@@ -35,6 +35,15 @@ const textTranslations = new Map<string, string>([
   ["Setores", "Industries"],
   ["Contato", "Contact"],
   ["Produto", "Product"],
+  ["Produtos", "Products"],
+  [
+    "Agentes de IA prontos para a rotina da empresa",
+    "Ready-to-use AI agents for your company's routine",
+  ],
+  [
+    "Implementação sob medida, com ambiente dedicado",
+    "Tailored implementation in a dedicated environment",
+  ],
   ["Acesso", "Access"],
   ["Agentes CerneOps", "CerneOps Agents"],
   [

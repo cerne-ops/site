@@ -29,7 +29,7 @@ export function Footer() {
 
           <div>
             <div className="font-mono text-xs uppercase tracking-widest text-ember mb-4">
-              {t("Produto")}
+              {t("Produtos")}
             </div>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
@@ -42,6 +42,16 @@ export function Footer() {
                   CerneOps Supra
                 </a>
               </li>
+              {!isEnglish ? (
+                <li>
+                  <a
+                    href="/produtos/vestibulares"
+                    className="hover:text-foreground transition"
+                  >
+                    CerneOps Vestibulares
+                  </a>
+                </li>
+              ) : null}
               <li>
                 <a href="/#planos" className="hover:text-foreground transition">
                   {t("Planos")}
