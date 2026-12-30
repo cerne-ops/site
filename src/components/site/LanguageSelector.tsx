@@ -7,10 +7,10 @@ export function LanguageSelector({ large = false }: { large?: boolean }) {
 
   return (
     <label
-      className={`inline-flex items-center gap-2 border border-border bg-surface/50 text-muted-foreground transition hover:border-ember/45 hover:text-foreground ${large ? "h-[43px] rounded-full px-4 text-[15px] xl:text-[17px]" : "rounded-lg px-2.5 py-2 text-xs"}`}
+      className={`inline-flex items-center gap-2 border border-border bg-surface/50 text-muted-foreground transition hover:border-ember/45 hover:text-foreground ${large ? "h-10 rounded-full px-3.5 text-sm" : "rounded-lg px-2.5 py-2 text-xs"}`}
     >
       <Globe2
-        className={`${large ? "h-[18px] w-[18px]" : "h-3.5 w-3.5"} text-ember`}
+        className={`${large ? "h-4 w-4" : "h-3.5 w-3.5"} text-ember`}
         aria-hidden="true"
       />
       <span className="sr-only">Idioma</span>

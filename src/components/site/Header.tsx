@@ -96,7 +96,7 @@ export function Header({ light = false }: { light?: boolean }) {
       <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground">
         {t("Produtos")}
         <ChevronDown
-          className={light ? "h-4 w-4 xl:h-5 xl:w-5" : "h-3.5 w-3.5"}
+          className={light ? "h-4 w-4" : "h-3.5 w-3.5"}
           aria-hidden="true"
         />
       </DropdownMenuTrigger>
@@ -160,12 +160,12 @@ export function Header({ light = false }: { light?: boolean }) {
       <div
         className={
           light
-            ? "mx-auto max-w-[1440px] px-[13px] pt-[27px] md:px-6 md:pt-5 lg:px-8 lg:pt-[29px]"
+            ? "mx-auto max-w-[1440px] px-[13px] pt-[27px] md:px-6 md:pt-5 lg:px-8 lg:pt-6"
             : "mx-auto max-w-7xl px-6 pt-5"
         }
       >
         <div
-          className={`glass flex items-center justify-between ${light ? "min-h-[49px] rounded-xl pl-4 pr-1.5 md:min-h-14 md:rounded-2xl md:px-6 lg:min-h-[74px] lg:rounded-[22px] lg:px-7 xl:px-8" : "min-h-14 rounded-2xl px-4 py-2.5 sm:px-6 md:py-3 lg:px-4 xl:px-6"}`}
+          className={`glass flex items-center justify-between ${light ? "min-h-[49px] rounded-xl pl-4 pr-1.5 md:min-h-14 md:rounded-2xl md:px-6 lg:min-h-16 lg:rounded-[20px] lg:px-7 xl:px-8" : "min-h-14 rounded-2xl px-4 py-2.5 sm:px-6 md:py-3 lg:px-4 xl:px-6"}`}
         >
           <Link
             to="/"
@@ -177,7 +177,7 @@ export function Header({ light = false }: { light?: boolean }) {
               className={`${light ? "h-6 w-6 md:h-9 md:w-9" : "h-8 w-8 md:h-9 md:w-9"} object-contain transition-transform group-hover:scale-105`}
             />
             <span
-              className={`font-brand ${light ? "text-[1.55rem] md:text-[1.7rem] xl:text-[2.05rem]" : "text-[1.55rem] md:text-[1.7rem]"}`}
+              className={`font-brand ${light ? "text-[1.55rem] md:text-[1.7rem]" : "text-[1.55rem] md:text-[1.7rem]"}`}
             >
               <span className="brand-cerne">CERNE</span>
               <span className="brand-ops">OPS</span>
@@ -185,7 +185,7 @@ export function Header({ light = false }: { light?: boolean }) {
           </Link>
 
           <nav
-            className={`hidden lg:flex items-center ${light ? "gap-7 text-[15px] text-foreground/90 xl:gap-[3.75rem] xl:text-lg" : "gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground"}`}
+            className={`hidden lg:flex items-center ${light ? "gap-7 text-sm text-foreground/90 xl:gap-12 xl:text-base" : "gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground"}`}
           >
             {light ? productsMenu : null}
             {(light ? lightNav : visibleDesktopNav).map((item) => (
@@ -211,7 +211,7 @@ export function Header({ light = false }: { light?: boolean }) {
               href={CORE_LOGIN_URL}
               className={
                 light
-                  ? "inline-flex min-h-11 items-center px-3 text-base text-foreground/90 transition-colors hover:text-foreground lg:text-[15px] xl:text-lg"
+                  ? "inline-flex min-h-11 items-center px-3 text-base text-foreground/90 transition-colors hover:text-foreground lg:text-sm xl:text-base"
                   : "hidden sm:inline-flex text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2"
               }
             >
@@ -222,7 +222,7 @@ export function Header({ light = false }: { light?: boolean }) {
               onClick={() => openModal("header-cta")}
               className={
                 light
-                  ? "hidden md:inline-flex items-center gap-1.5 whitespace-nowrap border-b border-foreground/60 pb-0.5 text-sm text-foreground transition hover:border-ember xl:text-[17px]"
+                  ? "hidden md:inline-flex items-center gap-1.5 whitespace-nowrap border-b border-foreground/60 pb-0.5 text-sm text-foreground transition hover:border-ember xl:text-[15px]"
                   : "hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
               }
             >
