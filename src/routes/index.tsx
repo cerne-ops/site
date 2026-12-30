@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
+import { HomeOpening } from "@/components/site/HomeOpening";
 import { HeroCarousel } from "@/components/site/HeroCarousel";
 import { Hero } from "@/components/site/Hero";
 import { WhyCerneNotChat } from "@/components/site/WhyCerneNotChat";
@@ -11,6 +12,7 @@ import { CoreHowItWorks } from "@/components/site/CoreHowItWorks";
 import { Plans } from "@/components/site/Plans";
 import { CTA } from "@/components/site/CTA";
 import { Footer } from "@/components/site/Footer";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -55,12 +57,19 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const { isEnglish } = useI18n();
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header />
+      <Header light={!isEnglish} />
       <main>
-        <HeroCarousel />
-        <Hero />
+        {isEnglish ? (
+          <>
+            <HeroCarousel />
+            <Hero />
+          </>
+        ) : (
+          <HomeOpening />
+        )}
         <WhyCerneNotChat />
         <Pillars />
         <Products />

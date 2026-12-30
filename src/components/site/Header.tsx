@@ -62,7 +62,8 @@ const PORTUGUESE_ONLY = new Set([
   "/produtos/vestibulares",
 ]);
 
-export function Header() {
+/** `light`: abertura com um só botão em destaque. Os destinos são os mesmos. */
+export function Header({ light = false }: { light?: boolean }) {
   const { openModal } = useSupraContactModal();
   const { isEnglish, t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -152,17 +153,23 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSelector />
+            <div className={light ? "hidden sm:block" : "contents"}>
+              <LanguageSelector />
+            </div>
             <a
               href={CORE_LOGIN_URL}
-              className="hidden sm:inline-flex text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2"
+              className={`${light ? "inline-flex min-h-11 items-center" : "hidden sm:inline-flex"} text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2`}
             >
               {t("Entrar")}
             </a>
             <button
               type="button"
               onClick={() => openModal("header-cta")}
-              className="hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
+              className={
+                light
+                  ? "hidden md:inline-flex items-center whitespace-nowrap border-b border-foreground/50 py-1 text-sm lg:text-[13px] xl:text-sm text-foreground hover:border-ember transition"
+                  : "hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
+              }
             >
               {t("Falar com a CerneOps")}
             </button>
@@ -170,7 +177,7 @@ export function Header() {
               type="button"
               aria-label={menuOpen ? t("Fechar menu") : t("Abrir menu")}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border bg-surface/50 text-foreground hover:border-ember/45 hover:text-ember transition"
+              className={`lg:hidden inline-flex items-center justify-center ${light ? "h-11 w-11 border-transparent text-2xl" : "h-9 w-9 border-border bg-surface/50"} rounded-lg border text-foreground hover:border-ember/45 hover:text-ember transition`}
             >
               {menuOpen ? "✕" : "☰"}
             </button>

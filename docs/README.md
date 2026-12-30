@@ -21,7 +21,8 @@ Estado verificado em 2026-09-05 contra o código em `main`, o histórico Git e a
 - A Academia, a Demo de agentes e a página do Vestibulares existem só em PT-BR e ficam fora do menu na experiência EN-US.
 - A Demo mantém 68 exemplos e resultados próprios do Site, sem chamada ao Core. Exemplos em `src/lib/demo-scenarios.ts`, rótulos em `src/lib/demo-result-labels.ts`, resultados em `src/lib/core-demo-golden-results.generated.ts`.
 - Ao mudar qualquer texto da Demo, rode `npm run qa:demo-results`: ele barra rótulo sem tradução, termo interno, campo vazio, palavra sem acento, dia da semana errado e conta que não fecha. As contas de cada agente ficam em `execution/qa_demo_contas.json`; ao mudar um número, atualize a conta.
-- O resumo no topo do resultado e o número do botão de WhatsApp da Demo ficam em `src/lib/demo-highlights.ts`. Sem número, o botão não aparece.
+- A abertura da Home em PT-BR e o topo de `/demo/<agente>` usam os resumos de `src/lib/demo-highlights.ts` (hoje nota fiscal, orçamentos e contratos). Agente sem resumo mantém a tela anterior. O `qa:demo-results` barra valor que não esteja no exemplo. Em EN-US a Home segue com `HeroCarousel` e `Hero`.
+- O número do botão de WhatsApp da Demo fica no mesmo arquivo. Sem número, o botão não aparece.
 - A publicação vigente usa o adaptador Node de produção; `npm run preview` não é o caminho canônico deste repositório.
 
 ## Roadmap documental

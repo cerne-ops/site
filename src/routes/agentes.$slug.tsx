@@ -256,6 +256,14 @@ function AgentPageRoute() {
                   >
                     Ver todos os agentes
                   </a>
+                  {en ? null : (
+                    <a
+                      href={`/demo/${agent.slug}`}
+                      className="inline-flex items-center rounded-lg px-3 py-3.5 font-medium text-ember underline decoration-ember/40 underline-offset-4 transition hover:decoration-ember focus:outline-none focus:ring-2 focus:ring-ember"
+                    >
+                      Ver exemplo sem cadastro
+                    </a>
+                  )}
                 </div>
               </div>
 

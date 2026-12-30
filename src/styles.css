@@ -355,3 +355,234 @@
     border-color: oklch(0.71 0.20 42 / 0.78);
   }
 }
+
+/* Abertura com exemplo (Home e demo): documentos de vidro sobre piso iluminado. */
+html[lang="en-US"] [data-pt-only] {
+  visibility: hidden;
+}
+
+.demo-opening-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 32rem 26rem at 0% 0%, oklch(0.62 0.18 42 / 0.5), transparent 70%),
+    radial-gradient(ellipse 40rem 36rem at 100% 35%, oklch(0.5 0.15 245 / 0.32), transparent 70%);
+}
+
+.demo-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 7%;
+  padding: 0.75rem 5% 1.5rem;
+}
+
+.demo-art-floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2.5rem;
+  background:
+    radial-gradient(ellipse 14% 60% at 22% 30%, oklch(0.71 0.2 42 / 0.55), transparent),
+    radial-gradient(ellipse 14% 60% at 74% 40%, oklch(0.71 0.2 42 / 0.6), transparent),
+    radial-gradient(ellipse 50% 50% at 50% 30%, oklch(0.55 0.18 245 / 0.18), transparent);
+  filter: blur(5px);
+}
+
+.demo-doc {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.7rem 0.8rem 0.8rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  background:
+    linear-gradient(155deg, oklch(0.31 0.045 258), oklch(0.17 0.025 262) 55%) padding-box,
+    linear-gradient(115deg, var(--ember-glow), oklch(0.55 0.1 245) 48%, var(--ember)) border-box;
+  box-shadow:
+    -3px 3px 0 -1px oklch(0.5 0.13 45 / 0.55),
+    0 0 18px oklch(0.71 0.2 42 / 0.42),
+    0 14px 24px -8px oklch(0.71 0.2 42 / 0.5),
+    inset 0 0 22px oklch(0.71 0.2 42 / 0.12);
+  transform: skew(-8deg, -2deg);
+}
+
+.demo-doc--front {
+  background:
+    linear-gradient(155deg, oklch(0.31 0.045 258), oklch(0.17 0.025 262) 55%) padding-box,
+    linear-gradient(115deg, var(--ember-glow), var(--ember) 50%, var(--ember-glow)) border-box;
+}
+
+.demo-doc-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.demo-doc-value {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.demo-doc-lines {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.demo-doc-lines i {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, oklch(0.68 0.06 250), oklch(0.42 0.05 255));
+}
+
+.demo-doc-lines--more,
+.demo-doc--front .demo-doc-lines:not(.demo-doc-lines--more) {
+  display: none;
+}
+
+.demo-doc--front .demo-doc-lines--more {
+  display: grid;
+}
+
+.demo-doc-mark {
+  position: relative;
+  width: 82%;
+  margin-top: 0.6rem;
+  padding: 4px 5px;
+  border: 1.5px solid var(--ember);
+  border-radius: 5px;
+  background: oklch(0.71 0.2 42 / 0.4);
+  box-shadow: 0 0 12px oklch(0.71 0.2 42 / 0.6);
+}
+
+.demo-doc-mark i {
+  display: block;
+  width: 66%;
+  height: 4px;
+  border-radius: 2px;
+  background: oklch(0.93 0.08 80);
+}
+
+.demo-doc-mark svg {
+  position: absolute;
+  top: -0.6rem;
+  right: -1rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ember-glow);
+  filter: drop-shadow(0 0 5px var(--ember));
+}
+
+@media (max-width: 359px) {
+  .demo-doc {
+    padding-inline: 0.6rem;
+  }
+
+  .demo-doc-label {
+    font-size: 0.85rem;
+  }
+
+  .demo-doc-value {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .demo-art {
+    display: block;
+    height: min(30rem, 58vh);
+    min-height: 23rem;
+    padding: 0;
+  }
+
+  .demo-art-floor {
+    height: 5rem;
+  }
+
+  .demo-doc {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.3rem 1.4rem 2.2rem;
+    border-radius: 1.4rem;
+    transform: skew(-7deg, -5deg);
+  }
+
+  .demo-doc--back {
+    inset: 4% auto 18% 8%;
+    width: 50%;
+  }
+
+  .demo-doc--front {
+    inset: 20% auto 5% 37%;
+    width: 53%;
+  }
+
+  .demo-doc-label {
+    font-size: 1.3rem;
+  }
+
+  .demo-doc-value {
+    font-size: 1.75rem;
+  }
+
+  .demo-doc-lines,
+  .demo-doc--front .demo-doc-lines:not(.demo-doc-lines--more),
+  .demo-doc-lines--more {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+  }
+
+  .demo-doc-lines i {
+    height: 5px;
+  }
+
+  .demo-doc-mark {
+    width: 88%;
+    margin-top: 0.8rem;
+    padding: 7px 8px;
+  }
+
+  .demo-doc-mark svg {
+    top: -0.85rem;
+    right: -1.3rem;
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .demo-doc {
+    padding-inline: 0.9rem;
+  }
+
+  .demo-doc--back {
+    left: 3%;
+    width: 57%;
+  }
+
+  .demo-doc--front {
+    inset: 27% auto 3% 36%;
+    width: 58%;
+  }
+
+  .demo-doc-label {
+    font-size: 1rem;
+  }
+
+  .demo-doc-value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 800px) {
+  .demo-doc-lines--more i:nth-child(n + 2) {
+    display: none;
+  }
+}

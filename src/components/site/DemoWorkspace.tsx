@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type Ref,
+} from "react";
 import {
   AlertCircle,
   Bot,
@@ -15,7 +22,16 @@ import {
 } from "lucide-react";
 import { getAgentPages, getAgentSlugByName } from "@/lib/agent-pages";
 import { trackDemo, type DemoEvent } from "@/lib/analytics";
-import { DEMO_HIGHLIGHTS, getDemoWhatsappUrl } from "@/lib/demo-highlights";
+import {
+  DemoShowcase,
+  OpeningTitle,
+  showcaseActionClass,
+} from "@/components/site/DemoShowcase";
+import {
+  DEMO_HIGHLIGHTS,
+  DEMO_TRIAL_URL,
+  getDemoWhatsappUrl,
+} from "@/lib/demo-highlights";
 import {
   hasMeaningfulResultValue,
   isTechnicalResultKey,
@@ -1777,6 +1793,11 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
   const executionRef = useRef(0);
   const agentRef = useRef<HTMLElement>(null);
   const resultRef = useRef<HTMLElement>(null);
+  const openingRef = useRef<HTMLDivElement>(null);
+  const analysisToggleRef = useRef<HTMLButtonElement>(null);
+  const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
+  // Escolha vigente: a resposta do Admin não pode desfazer uma troca manual.
+  const wantedSlugRef = useRef(linkedAgent?.slug);
 
   useEffect(() => {
     let alive = true;
@@ -1791,15 +1812,18 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
         const resolvedAgents = nextAgents.length
           ? nextAgents
           : getLocalFallbackAgents();
-        if (
-          linkedAgent &&
-          !resolvedAgents.some((agent) => agent.slug === linkedAgent.slug)
-        ) {
-          resolvedAgents.push(linkedAgent);
-        }
+        const wantedSlug = wantedSlugRef.current;
+        const localAgent =
+          wantedSlug &&
+          !resolvedAgents.some((agent) => agent.slug === wantedSlug)
+            ? getLocalFallbackAgents().find(
+                (agent) => agent.slug === wantedSlug,
+              )
+            : undefined;
+        if (localAgent) resolvedAgents.push(localAgent);
         const preferredAgent =
-          (linkedAgent
-            ? resolvedAgents.find((agent) => agent.slug === linkedAgent.slug)
+          (wantedSlug
+            ? resolvedAgents.find((agent) => agent.slug === wantedSlug)
             : resolvedAgents.find(isInitialAgent)) ?? resolvedAgents[0];
         setAgents(resolvedAgents);
         setSelectedId(preferredAgent?.id ?? "");
@@ -1821,7 +1845,7 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
     return () => {
       alive = false;
     };
-  }, [linkedAgent]);
+  }, []);
 
   const selectedAgent = useMemo(
     () => agents.find((agent) => agent.id === selectedId) ?? agents[0],
@@ -1872,19 +1896,43 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
     );
   }, [agents, search]);
 
-  const selectAgent = (agent: DemoAgent) => {
+  const showAgent = (agent: DemoAgent) => {
     executionRef.current += 1;
+    wantedSlugRef.current = agent.slug;
+    setIsAnalysisOpen(false);
     setSelectedId(agent.id);
     setFields(createFields(agent));
     setResult(null);
     setStatus("idle");
     setOpenGroups((current) => new Set(current).add(agent.group));
+  };
+
+  const selectAgent = (agent: DemoAgent) => {
+    showAgent(agent);
     if (linkedAgent) setIsListOpen(false);
     window.requestAnimationFrame(() => {
+      if (openingRef.current) {
+        scrollToElement(openingRef.current);
+        return;
+      }
       const top = agentRef.current?.getBoundingClientRect().top ?? 0;
       const isVisible = top >= 0 && top < window.innerHeight / 2;
       if (!isVisible) scrollToElement(agentRef.current);
     });
+  };
+
+  const selectTask = (slug: string) => {
+    const known = agents.find((agent) => agent.slug === slug);
+    const agent =
+      known ?? getLocalFallbackAgents().find((item) => item.slug === slug);
+    if (!agent) return;
+    if (!known) setAgents((current) => [...current, agent]);
+    showAgent(agent);
+  };
+
+  const closeAnalysis = () => {
+    setIsAnalysisOpen(false);
+    analysisToggleRef.current?.focus();
   };
 
   const handleExample = () => {
@@ -1943,17 +1991,89 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
         Ver o resultado
       </>
     );
-  const highlight = selectedAgent && DEMO_HIGHLIGHTS[selectedAgent.title];
+  const highlightSlug =
+    selectedAgent?.slug && DEMO_HIGHLIGHTS[selectedAgent.slug]
+      ? selectedAgent.slug
+      : undefined;
+  const AgentHeading = highlightSlug ? "h2" : "h1";
+  const whatsappUrl = selectedAgent && getDemoWhatsappUrl(selectedAgent.title);
 
   return (
     <>
-      <div className="relative min-h-screen overflow-hidden bg-hero pt-32 pb-20">
+      <div
+        className={`relative min-h-screen overflow-hidden bg-hero pb-20 ${
+          highlightSlug ? "pt-[6.75rem] md:pt-32" : "pt-32"
+        }`}
+      >
+        {highlightSlug ? <div className="demo-opening-glow" /> : null}
         <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
-        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
-          <div className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ember">
-            <span>/</span>
-            <span>Demo de agentes</span>
+        {highlightSlug && selectedAgent ? (
+          <div
+            ref={openingRef}
+            data-i18n-frozen="true"
+            className="relative mx-auto mb-10 max-w-[1320px] scroll-mt-28 px-4 md:px-8"
+          >
+            <OpeningTitle
+              title={DEMO_HIGHLIGHTS[highlightSlug].title}
+              subtitle={DEMO_HIGHLIGHTS[highlightSlug].subtitle}
+            />
+            <div className="mt-5 md:mt-8">
+              <DemoShowcase
+                slug={highlightSlug}
+                onSelect={selectTask}
+                onTrialClick={() =>
+                  trackAgent("demo_trial_clicked", selectedAgent)
+                }
+                actions={
+                  <>
+                    <button
+                      ref={analysisToggleRef}
+                      type="button"
+                      aria-expanded={isAnalysisOpen}
+                      aria-controls="demo-analise"
+                      onClick={() => setIsAnalysisOpen((current) => !current)}
+                      className={showcaseActionClass}
+                    >
+                      {isAnalysisOpen
+                        ? "Voltar ao resumo"
+                        : "Ver análise completa"}
+                    </button>
+                    {whatsappUrl ? (
+                      <a
+                        href={whatsappUrl}
+                        onClick={() =>
+                          trackAgent("demo_whatsapp_clicked", selectedAgent)
+                        }
+                        className={showcaseActionClass}
+                      >
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        Falar com a Cerne no WhatsApp
+                      </a>
+                    ) : null}
+                  </>
+                }
+              />
+            </div>
+            <div id="demo-analise">
+              {isAnalysisOpen ? (
+                <div className="mt-6">
+                  <DemoAnalysis
+                    key={highlightSlug}
+                    agent={selectedAgent}
+                    onClose={closeAnalysis}
+                  />
+                </div>
+              ) : null}
+            </div>
           </div>
+        ) : null}
+        <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8">
+          {highlightSlug ? null : (
+            <div className="mb-6 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-ember">
+              <span>/</span>
+              <span>Demo de agentes</span>
+            </div>
+          )}
 
           <div className="grid gap-6 lg:grid-cols-[350px_minmax(0,1fr)]">
             <aside
@@ -2110,31 +2230,35 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
                       <div className="font-mono text-xs uppercase tracking-widest text-ember">
                         Agente selecionado
                       </div>
-                      <h1 className="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+                      <AgentHeading className="mt-2 font-display text-3xl font-semibold leading-tight sm:text-4xl">
                         {selectedAgent.title}
-                      </h1>
+                      </AgentHeading>
                       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
                         {isLoadingAgents ? "" : selectedAgent.description}
                       </p>
                     </div>
-                    <button
-                      type="submit"
-                      form="demo-form"
-                      disabled={!canRun}
-                      className="inline-flex items-center justify-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 lg:hidden"
-                    >
-                      {runLabel}
-                    </button>
-                    <div className="hidden shrink-0 items-center gap-2 lg:flex">
-                      <button
-                        type="button"
-                        onClick={handleExample}
-                        className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/55 px-4 py-2.5 text-sm font-medium transition hover:bg-surface-elevated"
-                      >
-                        <Sparkles className="h-4 w-4" />
-                        Exemplo
-                      </button>
-                    </div>
+                    {highlightSlug ? null : (
+                      <>
+                        <button
+                          type="submit"
+                          form="demo-form"
+                          disabled={!canRun}
+                          className="inline-flex items-center justify-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 lg:hidden"
+                        >
+                          {runLabel}
+                        </button>
+                        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+                          <button
+                            type="button"
+                            onClick={handleExample}
+                            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/55 px-4 py-2.5 text-sm font-medium transition hover:bg-surface-elevated"
+                          >
+                            <Sparkles className="h-4 w-4" />
+                            Exemplo
+                          </button>
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   <form
@@ -2186,13 +2310,15 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
                         Entradas e resultado são simulados e somente leitura
                         para você conhecer o fluxo do Core.
                       </p>
-                      <button
-                        type="submit"
-                        disabled={!canRun}
-                        className="inline-flex items-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
-                      >
-                        {runLabel}
-                      </button>
+                      {highlightSlug ? null : (
+                        <button
+                          type="submit"
+                          disabled={!canRun}
+                          className="inline-flex items-center gap-2 rounded-lg gradient-ember px-5 py-3 font-semibold text-primary-foreground shadow-ember transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
+                        >
+                          {runLabel}
+                        </button>
+                      )}
                     </div>
                   </form>
                 </section>
@@ -2203,71 +2329,11 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
               )}
 
               {result && selectedAgent ? (
-                <section
-                  ref={resultRef}
-                  data-testid="demo-result"
-                  aria-live="polite"
-                  className="scroll-mt-28 rounded-xl border border-border bg-surface/90 p-5 shadow-elevated backdrop-blur-sm"
-                >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 text-sm font-semibold uppercase text-foreground/90">
-                        <CircleCheck className="h-4 w-4 text-emerald-400" />
-                        Resultado do agente
-                      </div>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {result.reviewNotice}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => downloadDemoResult(result)}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-surface/55 px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground"
-                    >
-                      <FileText className="h-4 w-4" />
-                      Exportar relatório
-                    </button>
-                  </div>
-
-                  {highlight ? (
-                    <div
-                      data-testid="demo-highlight"
-                      className="mt-4 rounded-lg border border-ember/40 bg-ember/10 p-4"
-                    >
-                      <p className="font-display text-xl font-semibold leading-snug text-foreground">
-                        {highlight.headline}
-                      </p>
-                      <p className="mt-1.5 text-sm leading-6 text-foreground/80">
-                        {highlight.detail}
-                      </p>
-                    </div>
-                  ) : null}
-
-                  <details className="mt-4 rounded-lg border border-border bg-background/60">
-                    <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground/85 marker:text-muted-foreground">
-                      Conferir entradas do Exemplo utilizadas
-                    </summary>
-                    <div className="grid gap-3 border-t border-border p-4 lg:grid-cols-2">
-                      {result.inputReference.map((input) => (
-                        <div key={input.label} className="min-w-0">
-                          <p className="text-xs font-medium text-muted-foreground">
-                            {input.label}
-                          </p>
-                          <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-foreground/85">
-                            {input.value}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-                  </details>
-
-                  <div className="mt-4 space-y-4">
-                    <CoreResultOutput
-                      output={result.output}
-                      structuredResult={result.structuredResult}
-                    />
-                  </div>
-                </section>
+                <ResultSection
+                  sectionRef={resultRef}
+                  result={result}
+                  inputsLabel="Conferir entradas do Exemplo utilizadas"
+                />
               ) : null}
 
               {result && selectedAgent ? (
@@ -2279,6 +2345,157 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
       </div>
     </>
   );
+}
+
+function ResultSection({
+  sectionRef,
+  result,
+  inputsLabel,
+  onClose,
+}: {
+  sectionRef: Ref<HTMLElement>;
+  result: DemoResult;
+  inputsLabel: string;
+  onClose?: () => void;
+}) {
+  return (
+    <section
+      ref={sectionRef}
+      data-testid="demo-result"
+      aria-live="polite"
+      className="scroll-mt-28 rounded-xl border border-border bg-surface/90 p-5 shadow-elevated backdrop-blur-sm"
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2 text-sm font-semibold uppercase text-foreground/90">
+            <CircleCheck className="h-4 w-4 text-emerald-400" />
+            Resultado do agente
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {result.reviewNotice}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => downloadDemoResult(result)}
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-border bg-surface/55 px-3 py-2 text-sm text-muted-foreground transition hover:text-foreground"
+        >
+          <FileText className="h-4 w-4" />
+          Exportar relatório
+        </button>
+      </div>
+
+      <details className="mt-4 rounded-lg border border-border bg-background/60">
+        <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-foreground/85 marker:text-muted-foreground">
+          {inputsLabel}
+        </summary>
+        <div className="grid gap-3 border-t border-border p-4 lg:grid-cols-2">
+          {result.inputReference.map((input) => (
+            <div key={input.label} className="min-w-0">
+              <p className="text-xs font-medium text-muted-foreground">
+                {input.label}
+              </p>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-foreground/85">
+                {input.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      </details>
+
+      <div className="mt-4 space-y-4">
+        <CoreResultOutput
+          output={result.output}
+          structuredResult={result.structuredResult}
+        />
+      </div>
+
+      {onClose ? (
+        <button
+          type="button"
+          onClick={onClose}
+          className={`mt-4 ${showcaseActionClass}`}
+        >
+          Voltar ao resumo
+        </button>
+      ) : null}
+    </section>
+  );
+}
+
+/**
+ * Análise completa, montada só quando a pessoa pede para ver.
+ * É essa abertura que conta em demo_result_viewed; o resumo automático não.
+ */
+function DemoAnalysis({
+  agent,
+  onClose,
+}: {
+  agent: DemoAgent;
+  onClose: () => void;
+}) {
+  // O agente não muda com a análise aberta, nem quando o catálogo do Admin chega.
+  const [openedAgent] = useState(agent);
+  const [result, setResult] = useState<DemoResult | null>(null);
+  const [isMissing, setIsMissing] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void import("@/lib/core-demo-golden-results.generated")
+      .then(({ CORE_DEMO_GOLDEN_RESULTS }) => {
+        if (!alive) return;
+        const golden = getGoldenResult(openedAgent, CORE_DEMO_GOLDEN_RESULTS);
+        if (!golden) {
+          setIsMissing(true);
+          return;
+        }
+        setResult(
+          createDemoResult(openedAgent, createFields(openedAgent), golden),
+        );
+        trackAgent("demo_result_viewed", openedAgent);
+      })
+      .catch(() => {
+        if (alive) setIsMissing(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [openedAgent]);
+
+  useEffect(() => {
+    if (result) scrollToElement(sectionRef.current);
+  }, [result]);
+
+  if (!result) {
+    return (
+      <p role="status" className="py-6 text-muted-foreground">
+        {isMissing
+          ? "O exemplo deste agente ainda está em preparação."
+          : "Preparando o resultado..."}
+      </p>
+    );
+  }
+  return (
+    <ResultSection
+      sectionRef={sectionRef}
+      result={result}
+      inputsLabel="Ver dados do exemplo"
+      onClose={onClose}
+    />
+  );
+}
+
+/** Análise completa aberta pela Home, sem depender do catálogo do Admin. */
+export function DemoAnalysisBySlug({
+  slug,
+  onClose,
+}: {
+  slug: string;
+  onClose: () => void;
+}) {
+  const agent = getLocalFallbackAgents().find((item) => item.slug === slug);
+  return agent ? <DemoAnalysis agent={agent} onClose={onClose} /> : null;
 }
 
 function NextStepCta({ agent }: { agent: DemoAgent }) {
@@ -2306,23 +2523,23 @@ function NextStepCta({ agent }: { agent: DemoAgent }) {
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3">
+          <a
+            href={DEMO_TRIAL_URL}
+            onClick={() => trackAgent("demo_trial_clicked", agent)}
+            className={`inline-flex items-center justify-center rounded-lg px-5 py-3 transition ${primaryClass}`}
+          >
+            Começar o teste grátis
+          </a>
           {whatsappUrl ? (
             <a
               href={whatsappUrl}
               onClick={() => trackAgent("demo_whatsapp_clicked", agent)}
-              className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 transition ${primaryClass}`}
+              className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 transition ${secondaryClass}`}
             >
               <MessageCircle className="h-4 w-4" />
               Falar com a Cerne no WhatsApp
             </a>
           ) : null}
-          <a
-            href="https://cerneops.com.br/planos/trial"
-            onClick={() => trackAgent("demo_trial_clicked", agent)}
-            className={`inline-flex items-center justify-center rounded-lg px-5 py-3 transition ${whatsappUrl ? secondaryClass : primaryClass}`}
-          >
-            Começar o teste grátis
-          </a>
         </div>
       </div>
     </section>
