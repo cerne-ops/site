@@ -11,6 +11,12 @@ A página `/produtos/vestibulares` apresenta o produto. O botão "Entrar na list
 
 Dados pessoais e chave nunca vão para o registro do servidor. O contrato está em `docs/conexao-admin.md`, no repositório `cerne-vestibulares`.
 
+## Promoção de lançamento
+
+Desde 30/12/2026 a página anuncia "Grátis por tempo limitado". Quem pedir o acesso durante a promoção tem gratuidade vitalícia, mesmo que o código saia depois; os demais pagarão mensalidade. Vale a data do pedido, guardada no Admin e na ficha do aluno.
+
+A promoção termina quando o Matheus decidir. Para tirar: a faixa `Promocao`, a pergunta "É grátis mesmo?" e a frase do fim da página em `src/routes/produtos.vestibulares.tsx`, e a frase do formulário em `src/components/site/ListaEsperaModal.tsx`. Registrar aqui a data do fim: é ela que diz quem tem direito.
+
 ## Variável no `.env` de produção
 
 - `VESTIBULARES_CHAVE_SITE`: 32 caracteres ou mais, a mesma no `.env` do Vestibulares e diferente da chave do Admin.

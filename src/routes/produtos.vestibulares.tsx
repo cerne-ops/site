@@ -85,6 +85,11 @@ const MOTIVOS = [
 
 const PERGUNTAS = [
   {
+    pergunta: "É grátis mesmo?",
+    resposta:
+      "Sim. Quem pedir o acesso durante a promoção de lançamento usa de graça para sempre, mesmo que o código chegue depois. Não pedimos cartão. Quando a promoção terminar, os novos alunos pagarão uma mensalidade.",
+  },
+  {
     pergunta: "Como consigo um código?",
     resposta:
       "Entre na lista de espera. Liberamos os acessos aos poucos e avisamos pelo contato que você deixar.",
@@ -143,9 +148,10 @@ function VestibularesPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main data-i18n-frozen="true">
+      <main data-i18n-frozen="true" className="pt-24">
+        <Promocao />
         <section
-          className="overflow-hidden pt-32 pb-10 lg:pt-36 lg:pb-16"
+          className="overflow-hidden pt-8 pb-10 lg:pt-6 lg:pb-16"
           style={{
             background:
               "radial-gradient(ellipse at 82% 35%, oklch(0.71 0.2 42 / 0.3), transparent 46%), radial-gradient(ellipse at 5% 100%, oklch(0.55 0.18 245 / 0.3), transparent 50%)",
@@ -320,7 +326,7 @@ function VestibularesPage() {
           <div className="mx-auto max-w-7xl px-6">
             <h2 className={H2}>As próximas 10 questões podem ser as suas</h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Deixe o seu contato e avisamos quando houver vaga.
+              Entre durante o lançamento e use de graça para sempre.
             </p>
             {botoes("justify-center")}
           </div>
@@ -329,6 +335,27 @@ function VestibularesPage() {
       <Footer />
       <ListaEsperaModal open={listaAberta} onOpenChange={setListaAberta} />
     </div>
+  );
+}
+
+// No ar até o Matheus mandar tirar. Regra em docs/LISTA_DE_ESPERA_VESTIBULARES.md.
+function Promocao() {
+  return (
+    <section
+      aria-label="Promoção de lançamento"
+      className="gradient-ember text-primary-foreground"
+    >
+      <div className="mx-auto flex max-w-7xl flex-col gap-x-8 gap-y-2 px-6 py-4 md:flex-row md:items-center">
+        <p className="shrink-0 font-[Bebas_Neue] text-[44px] leading-[0.9] sm:text-[56px]">
+          Grátis por tempo limitado
+        </p>
+        <p className="max-w-[36em] text-base leading-snug font-medium sm:text-lg sm:leading-snug">
+          <strong className="font-bold">Promoção de lançamento:</strong> quem
+          entrar neste período ganha gratuidade vitalícia. Depois, o acesso será
+          por mensalidade.
+        </p>
+      </div>
+    </section>
   );
 }
 
