@@ -84,13 +84,13 @@ export const planCatalog: PlanStatic[] = [
     label: "Descoberta",
     logo: trialLogo,
     teaser: "Destrave sua operação. Descubra o poder da CerneOps.",
-    bullets: ["Todos os agentes", "Sem cartão", "10 tarefas Trial"],
+    bullets: ["Agentes prontos para usar", "Sem cartão", "10 tarefas Trial"],
     heroIntent:
       "Teste a CerneOps sem cobrança inicial e faça upgrade quando precisar continuar.",
     audience:
       "Para empresas que querem experimentar o Core antes de contratar um plano pago.",
     whatCanDo: [
-      "Acessar todos os agentes",
+      "Usar os agentes disponíveis no Trial",
       "Executar tarefas dentro do saldo Trial",
       "Conhecer o Core sem cartão",
       "Fazer upgrade ao final do teste",
@@ -192,13 +192,13 @@ const planCatalogEn: Record<
   trial: {
     label: "Discovery",
     teaser: "Unlock your operation. Discover the power of CerneOps.",
-    bullets: ["All agents", "No credit card", "10 Trial tasks"],
+    bullets: ["Ready-to-use agents", "No credit card", "10 Trial tasks"],
     heroIntent:
       "Try CerneOps with no upfront charge and upgrade whenever you need to keep operating.",
     audience:
       "For companies that want to experience Core before choosing a paid plan.",
     whatCanDo: [
-      "Access every agent",
+      "Use the agents available in Trial",
       "Run tasks within the Trial balance",
       "Explore Core without a credit card",
       "Upgrade at the end of the test",

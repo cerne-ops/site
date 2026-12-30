@@ -57,10 +57,11 @@ function formatAgentCountLabel(
   hasDynamicAgentCount: boolean,
   locale: Locale,
 ) {
-  if (isTrialPlan && !hasDynamicAgentCount) {
+  // Trial: sem quantidade nem "todos", enquanto o limite do Admin diverge do catálogo.
+  if (isTrialPlan) {
     return locale === "en-US"
-      ? "All agents available in Core"
-      : "Todos os agentes disponíveis no Core";
+      ? "Agents available in Trial"
+      : "Agentes disponíveis no Trial";
   }
   return locale === "en-US" ? `${count} agents` : `${count} agentes`;
 }
@@ -78,8 +79,8 @@ function getPlanPageCopy(locale: Locale, isTrialPlan: boolean) {
       : "Agentes CerneOps inclusos nesse plano:",
     includedBody: isTrialPlan
       ? en
-        ? "Try all agents available in Core while your Trial balance is available."
-        : "Experimente todos os agentes disponíveis no Core enquanto houver saldo Trial."
+        ? "Try the agents available in Trial while your balance lasts."
+        : "Experimente os agentes disponíveis no Trial enquanto houver saldo."
       : en
         ? "Hire the agent team according to your needs."
         : "Contrate o time de agentes conforme sua necessidade",
@@ -118,9 +119,7 @@ function getPlanPageCopy(locale: Locale, isTrialPlan: boolean) {
     value: en ? "Price" : "Valor",
     security: en ? "Security" : "Segurança",
     capacity: en ? "Capacity" : "Capacidade",
-    specialistsValue: en
-      ? "58 digital specialists"
-      : "58 especialistas digitais",
+    specialistsValue: en ? "Available in Trial" : "Disponíveis no Trial",
     executionsValue: en ? "10 free executions" : "10 execuções gratuitas",
     noCard: en ? "No credit card" : "Sem cartão de crédito",
     trialNotice: en

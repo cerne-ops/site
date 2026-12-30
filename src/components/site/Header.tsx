@@ -77,9 +77,11 @@ const PORTUGUESE_ONLY = new Set([
 ]);
 
 /** `light`: abertura com um só botão em destaque. Os destinos são os mesmos. */
-export function Header({ light = false }: { light?: boolean }) {
+export function Header({ light: lightProp }: { light?: boolean }) {
   const { openModal } = useSupraContactModal();
   const { isEnglish, t } = useI18n();
+  // Padrão do Site em português; em inglês segue o cabeçalho anterior.
+  const light = lightProp ?? !isEnglish;
   const [menuOpen, setMenuOpen] = useState(false);
   const visibleDesktopNav = desktopNav.filter(
     (item) => !(isEnglish && PORTUGUESE_ONLY.has(item.to)),

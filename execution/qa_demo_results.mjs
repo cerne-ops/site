@@ -11,7 +11,10 @@ import {
   resultValueText,
 } from "../src/lib/demo-result-labels.ts";
 
-import { DEMO_HIGHLIGHTS } from "../src/lib/demo-highlights.ts";
+import { DEMO_HIGHLIGHTS as HOME_HIGHLIGHTS } from "../src/lib/demo-highlights.ts";
+import { DEMO_HIGHLIGHTS_CATALOG } from "../src/lib/demo-highlights-catalog.ts";
+
+const DEMO_HIGHLIGHTS = { ...HOME_HIGHLIGHTS, ...DEMO_HIGHLIGHTS_CATALOG };
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
