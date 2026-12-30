@@ -2002,7 +2002,7 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
     <>
       <div
         className={`relative min-h-screen overflow-hidden bg-hero pb-20 ${
-          highlightSlug ? "pt-[6.75rem] md:pt-32" : "pt-32"
+          highlightSlug ? "demo-open" : "pt-32"
         }`}
       >
         {highlightSlug ? <div className="demo-opening-glow" /> : null}
@@ -2011,13 +2011,13 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
           <div
             ref={openingRef}
             data-i18n-frozen="true"
-            className="relative mx-auto mb-10 max-w-[1320px] scroll-mt-28 px-4 md:px-8"
+            className="demo-open-wrap relative mb-10 scroll-mt-28"
           >
             <OpeningTitle
               title={DEMO_HIGHLIGHTS[highlightSlug].title}
               subtitle={DEMO_HIGHLIGHTS[highlightSlug].subtitle}
             />
-            <div className="mt-5 md:mt-8">
+            <div className="demo-open-card">
               <DemoShowcase
                 slug={highlightSlug}
                 onSelect={selectTask}

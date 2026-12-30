@@ -27,16 +27,16 @@ export function HomeOpening() {
       id="topo"
       data-pt-only
       data-i18n-frozen="true"
-      className="relative overflow-hidden bg-hero pb-12 pt-[6.75rem] md:pt-32"
+      className="demo-open relative overflow-hidden bg-hero pb-12"
     >
       <div className="demo-opening-glow" />
       <div className="pointer-events-none absolute inset-0 bg-grid" />
-      <div className="relative mx-auto max-w-[1320px] px-4 md:px-8">
+      <div className="demo-open-wrap relative">
         <OpeningTitle
           title={["Quanto trabalho você pode", "deixar para a IA?"]}
           subtitle="Escolha uma tarefa e veja o resultado sem cadastro."
         />
-        <div className="mt-5 md:mt-8">
+        <div className="demo-open-card">
           <DemoShowcase
             slug={slug}
             onSelect={(next) => {
