@@ -11,6 +11,8 @@ import {
   resultValueText,
 } from "../src/lib/demo-result-labels.ts";
 
+import { DEMO_HIGHLIGHTS } from "../src/lib/demo-highlights.ts";
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 async function readGeneratedArray(relativePath, exportName) {
@@ -243,23 +245,44 @@ for (const snapshot of snapshots) {
 
 const agentsDir = path.join(root, "Agentes");
 const pageNames = new Set();
+const pagesBySlug = new Map();
 for (const file of await readdir(agentsDir)) {
   const page = await readFile(path.join(agentsDir, file), "utf8");
   const name = page.match(/^agent_name:\s*"([^"]+)"/m)?.[1];
   if (!name) continue;
   pageNames.add(name);
+  pagesBySlug.set(page.match(/^slug:\s*"?([^"\n]+)"?/m)?.[1], {
+    name,
+    group: page.match(/^agent_group:\s*"([^"]+)"/m)?.[1],
+  });
   if (/dor do cliente|indexável|conteúdo SEO/i.test(page))
     errors.push(`Texto interno na página do agente: ${file}.`);
 }
 for (const scenario of scenarios)
   if (!pageNames.has(scenario.title))
     errors.push(`Demo sem link direto: ${scenario.title}.`);
-const highlights = await readFile(
-  path.join(root, "src/lib/demo-highlights.ts"),
-  "utf8",
-);
-for (const [, name] of highlights.matchAll(/^ {2}"([^"]+)": \{/gm))
-  if (!pageNames.has(name)) errors.push(`Resumo sem agente: ${name}.`);
+// Resumos da Home e do topo da demo: agente real e todo valor presente no exemplo.
+const digits = (text) => text.replace(/\./g, "").replace(/,00\b/g, "");
+for (const [slug, item] of Object.entries(DEMO_HIGHLIGHTS)) {
+  const page = pagesBySlug.get(slug);
+  if (page?.name !== item.agentName || page?.group !== item.agentGroup)
+    errors.push(`Resumo não corresponde ao agente: ${slug}.`);
+  const scenario = scenarios.find((one) => one.title === item.agentName);
+  const snapshot = snapshots.find(
+    (one) => one.agentCode === scenario?.agentCode,
+  );
+  const source = digits(
+    `${snapshot?.output} ${JSON.stringify(scenario?.values)}`,
+  );
+  const text = [
+    ...item.headline,
+    ...item.rows.map((row) => row.value),
+    ...item.docs.map((doc) => doc.value),
+  ].join(" ");
+  for (const [, amount] of text.matchAll(/R\$\s*([\d.,]*\d)/g))
+    if (!new RegExp(`(?<!\\d)${digits(amount)}(?!\\d|,\\d)`).test(source))
+      errors.push(`Valor fora do exemplo em ${slug}: R$ ${amount}.`);
+}
 
 if (errors.length) {
   console.error("QA dos resultados DEMO falhou:");

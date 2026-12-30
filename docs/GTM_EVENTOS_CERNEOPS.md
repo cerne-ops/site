@@ -23,6 +23,12 @@ Configurar os eventos de negocio da CerneOps no Google Tag Manager e envia-los a
 - `demo_whatsapp_clicked`
 - `demo_trial_clicked`
 
+### Quando os eventos da Demo disparam
+
+- `demo_result_viewed`: so quando a pessoa pede o resultado ("Ver análise completa" ou "Ver o resultado"). O resumo que ja aparece aberto na Home e em `/demo/<agente>` nao conta. Nome e parametros nao mudaram; ao publicar, anotar a data no GA4, porque a serie anterior contava outro momento.
+- `demo_trial_clicked`: tambem na Home, com `page_path` igual a `/`.
+- `demo_agent_opened`: so nas paginas da Demo. Ver ou trocar um exemplo na Home nao conta como abertura.
+
 ## Evento preparado, mas ainda nao ativado
 
 - `purchase`

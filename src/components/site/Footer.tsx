@@ -91,7 +91,7 @@ export function Footer() {
               <li>
                 <a
                   href="mailto:contato@cerneops.com.br"
-                  className="hover:text-foreground transition"
+                  className="hover:text-foreground transition [overflow-wrap:anywhere]"
                 >
                   contato@cerneops.com.br
                 </a>

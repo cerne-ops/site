@@ -15,7 +15,7 @@ export const Route = createFileRoute("/demo_/$slug")({
     if (!loaderData) return {};
     const url = `${SITE_URL}/demo/${loaderData.slug}`;
     const title = `${loaderData.agentName}: veja um exemplo | CerneOps`;
-    const description = getDemoShareText(loaderData.agentName);
+    const description = getDemoShareText(loaderData.slug, loaderData.agentName);
     return {
       meta: [
         { title },

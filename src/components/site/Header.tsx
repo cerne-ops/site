@@ -1,11 +1,12 @@
 import { Fragment, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import logo from "@/assets/cerne-logo.png";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { LanguageSelector } from "@/components/site/LanguageSelector";
@@ -56,13 +57,27 @@ const desktopNav = [
   { label: "Porque?", to: "/porque" },
 ];
 
+// Abertura com exemplo: a arte mostra só estes; os demais ficam no menu Produtos.
+const lightNav = [
+  { label: "Agentes", to: "/agentes-cerneops" },
+  { label: "Academia", to: "/academia" },
+  { label: "Planos", to: "/#planos" },
+];
+
+const lightMoreNav = [
+  { label: "Plataforma", to: "/#plataforma" },
+  { label: "Demo", to: "/demo" },
+  { label: "Porque?", to: "/porque" },
+];
+
 const PORTUGUESE_ONLY = new Set([
   "/academia",
   "/demo",
   "/produtos/vestibulares",
 ]);
 
-export function Header() {
+/** `light`: abertura com um só botão em destaque. Os destinos são os mesmos. */
+export function Header({ light = false }: { light?: boolean }) {
   const { openModal } = useSupraContactModal();
   const { isEnglish, t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -74,6 +89,51 @@ export function Header() {
   );
   const visibleMobileNav = nav.filter(
     (item) => !(isEnglish && PORTUGUESE_ONLY.has(item.to)),
+  );
+
+  const productsMenu = (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground">
+        {t("Produtos")}
+        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        sideOffset={18}
+        className="w-[330px] rounded-2xl border-border bg-surface-elevated p-2 shadow-2xl"
+      >
+        {visibleProducts.map((product) => (
+          <DropdownMenuItem
+            key={product.label}
+            asChild
+            className="block cursor-pointer rounded-lg px-3.5 py-3 focus:bg-foreground/5 focus:text-foreground"
+          >
+            <a href={product.to}>
+              <span className="block text-[15px] font-semibold text-foreground">
+                {product.label}
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
+                {t(product.description)}
+              </span>
+            </a>
+          </DropdownMenuItem>
+        ))}
+        {light ? (
+          <>
+            <DropdownMenuSeparator />
+            {lightMoreNav.map((item) => (
+              <DropdownMenuItem
+                key={item.label}
+                asChild
+                className="block cursor-pointer rounded-lg px-3.5 py-2.5 text-[15px] focus:bg-foreground/5 focus:text-foreground"
+              >
+                <a href={item.to}>{t(item.label)}</a>
+              </DropdownMenuItem>
+            ))}
+          </>
+        ) : null}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 
   useEffect(() => {
@@ -94,22 +154,31 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      <div className="mx-auto max-w-7xl px-6 pt-5">
-        <div className="glass rounded-2xl px-4 sm:px-6 lg:px-4 xl:px-6 py-2.5 md:py-3 flex items-center justify-between min-h-14">
-          <Link to="/" className="flex items-center gap-2.5 group">
+      <div
+        className={
+          light ? "mx-auto max-w-7xl px-6 pt-5" : "mx-auto max-w-7xl px-6 pt-5"
+        }
+      >
+        <div
+          className={`glass flex items-center justify-between ${light ? "min-h-14 rounded-2xl py-1.5 pl-4 pr-1.5 sm:px-6 md:py-3 lg:px-4 xl:px-6" : "min-h-14 rounded-2xl px-4 py-2.5 sm:px-6 md:py-3 lg:px-4 xl:px-6"}`}
+        >
+          <Link to="/" className={`group flex items-center ${"gap-2.5"}`}>
             <img
               src={logo}
               alt="CerneOps"
-              className="h-8 w-8 md:h-9 md:w-9 object-contain transition-transform group-hover:scale-105"
+              className={`${"h-8 w-8 md:h-9 md:w-9"} object-contain transition-transform group-hover:scale-105`}
             />
-            <span className="font-brand text-[1.55rem] md:text-[1.7rem]">
+            <span className={`font-brand ${"text-[1.55rem] md:text-[1.7rem]"}`}>
               <span className="brand-cerne">CERNE</span>
               <span className="brand-ops">OPS</span>
             </span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground">
-            {visibleDesktopNav.map((item) => (
+          <nav
+            className={`hidden lg:flex items-center ${light ? "gap-6 text-[13px] text-muted-foreground xl:gap-10 xl:text-sm" : "gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground"}`}
+          >
+            {light ? productsMenu : null}
+            {(light ? lightNav : visibleDesktopNav).map((item) => (
               <Fragment key={item.label}>
                 <a
                   href={item.to}
@@ -117,62 +186,58 @@ export function Header() {
                 >
                   {t(item.label)}
                 </a>
-                {item.to === "/#plataforma" ? (
-                  <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground">
-                      {t("Produtos")}
-                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="start"
-                      sideOffset={18}
-                      className="w-[330px] rounded-2xl border-border bg-surface-elevated p-2 shadow-2xl"
-                    >
-                      {visibleProducts.map((product) => (
-                        <DropdownMenuItem
-                          key={product.label}
-                          asChild
-                          className="block cursor-pointer rounded-lg px-3.5 py-3 focus:bg-foreground/5 focus:text-foreground"
-                        >
-                          <a href={product.to}>
-                            <span className="block text-[15px] font-semibold text-foreground">
-                              {product.label}
-                            </span>
-                            <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">
-                              {t(product.description)}
-                            </span>
-                          </a>
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                ) : null}
+                {item.to === "/#plataforma" ? productsMenu : null}
               </Fragment>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <LanguageSelector />
+          <div
+            className={`flex items-center ${light ? "gap-1 sm:gap-2" : "gap-2"}`}
+          >
+            <div className={light ? "hidden sm:block" : "contents"}>
+              <LanguageSelector />
+            </div>
             <a
               href={CORE_LOGIN_URL}
-              className="hidden sm:inline-flex text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2"
+              className={
+                light
+                  ? "inline-flex min-h-11 items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground lg:px-1.5 lg:text-[13px] xl:px-3 xl:text-sm"
+                  : "hidden sm:inline-flex text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2"
+              }
             >
               {t("Entrar")}
             </a>
             <button
               type="button"
               onClick={() => openModal("header-cta")}
-              className="hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
+              className={
+                light
+                  ? "hidden md:inline-flex items-center gap-1.5 whitespace-nowrap border-b border-foreground/60 pb-0.5 text-sm font-medium text-foreground transition hover:border-ember lg:text-[13px] xl:text-sm"
+                  : "hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
+              }
             >
               {t("Falar com a CerneOps")}
+              {light ? (
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : null}
             </button>
             <button
               type="button"
               aria-label={menuOpen ? t("Fechar menu") : t("Abrir menu")}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-border bg-surface/50 text-foreground hover:border-ember/45 hover:text-ember transition"
+              className={`lg:hidden inline-flex items-center justify-center ${light ? "h-11 w-11 border-transparent" : "h-9 w-9 border-border bg-surface/50"} rounded-lg border text-foreground hover:border-ember/45 hover:text-ember transition`}
             >
-              {menuOpen ? "✕" : "☰"}
+              {light ? (
+                menuOpen ? (
+                  <X className="h-6 w-6" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-6 w-6" aria-hidden="true" />
+                )
+              ) : menuOpen ? (
+                "✕"
+              ) : (
+                "☰"
+              )}
             </button>
           </div>
         </div>

@@ -8,7 +8,7 @@ export function DemoPage({ agentSlug }: { agentSlug?: string }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header />
+      <Header light={!isEnglish} />
       <main>
         {isEnglish ? (
           <section className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-5 px-6 pt-32 pb-20 text-center">
