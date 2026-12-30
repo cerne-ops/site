@@ -3,7 +3,8 @@ import { type Locale } from "@/lib/i18n";
 export type AgentMarkdownBlock =
   | { type: "heading"; level: 1 | 2 | 3 | 4; text: string }
   | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[] };
+  | { type: "list"; items: string[] }
+  | { type: "related"; slug: string; name: string };
 
 export type AgentPage = {
   title: string;
@@ -263,6 +264,15 @@ function parseMarkdownBlocks(markdown: string): AgentMarkdownBlock[] {
       continue;
     }
 
+    // Linha "[[relacionado:slug]]": link de texto para outra página de Agente.
+    const relatedMatch = line.match(/^\[\[relacionado:([a-z0-9-]+)\]\]$/);
+    if (relatedMatch) {
+      flushParagraph();
+      flushList();
+      blocks.push({ type: "related", slug: relatedMatch[1] ?? "", name: "" });
+      continue;
+    }
+
     const listMatch = line.match(/^[-*]\s+(.+)$/);
     if (listMatch) {
       flushParagraph();
@@ -334,6 +344,16 @@ const agentPages = Object.values(rawAgentModules)
   .sort((a, b) => a.agentName.localeCompare(b.agentName, "pt-BR"));
 
 const agentsBySlug = new Map(agentPages.map((agent) => [agent.slug, agent]));
+
+// O link relacionado mostra o nome oficial do Agente de destino; um slug que
+// não existe some da página em vez de virar link quebrado.
+for (const agent of agentPages) {
+  agent.blocks = agent.blocks.flatMap<AgentMarkdownBlock>((block) => {
+    if (block.type !== "related") return [block];
+    const target = agentsBySlug.get(block.slug);
+    return target ? [{ ...block, name: target.agentName }] : [];
+  });
+}
 const searchableAgentNames = agentPages.map((agent) => ({
   key: normalizeAgentLookupKey(agent.agentName),
   slug: agent.slug,
@@ -586,6 +606,7 @@ export function localizeAgentPage(agent: AgentPage, locale: Locale) {
       "AI agents for operations",
     ],
     blocks: agent.blocks.map((block) => {
+      if (block.type === "related") return block;
       if (block.type === "heading") {
         return {
           ...block,
