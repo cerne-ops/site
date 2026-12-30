@@ -87,7 +87,7 @@ export function ListaEsperaModal({
           <DialogDescription className="text-base leading-relaxed">
             {status === "success"
               ? "Pronto, você está na lista."
-              : "Avisamos quando houver uma vaga para você."}
+              : "Grátis para sempre para quem entrar durante o lançamento. Avisamos quando houver uma vaga para você."}
           </DialogDescription>
         </DialogHeader>
 
