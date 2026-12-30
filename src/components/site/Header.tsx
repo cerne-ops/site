@@ -95,10 +95,7 @@ export function Header({ light = false }: { light?: boolean }) {
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm py-1 outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground">
         {t("Produtos")}
-        <ChevronDown
-          className={light ? "h-4 w-4" : "h-3.5 w-3.5"}
-          aria-hidden="true"
-        />
+        <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent
         align="start"
@@ -159,33 +156,26 @@ export function Header({ light = false }: { light?: boolean }) {
     <header className="fixed top-0 left-0 right-0 z-50">
       <div
         className={
-          light
-            ? "mx-auto max-w-[1440px] px-[13px] pt-[27px] md:px-6 md:pt-5 lg:px-8 lg:pt-6"
-            : "mx-auto max-w-7xl px-6 pt-5"
+          light ? "mx-auto max-w-7xl px-6 pt-5" : "mx-auto max-w-7xl px-6 pt-5"
         }
       >
         <div
-          className={`glass flex items-center justify-between ${light ? "min-h-[49px] rounded-xl pl-4 pr-1.5 md:min-h-14 md:rounded-2xl md:px-6 lg:min-h-16 lg:rounded-[20px] lg:px-7 xl:px-8" : "min-h-14 rounded-2xl px-4 py-2.5 sm:px-6 md:py-3 lg:px-4 xl:px-6"}`}
+          className={`glass flex items-center justify-between ${light ? "min-h-14 rounded-2xl py-1.5 pl-4 pr-1.5 sm:px-6 md:py-3 lg:px-4 xl:px-6" : "min-h-14 rounded-2xl px-4 py-2.5 sm:px-6 md:py-3 lg:px-4 xl:px-6"}`}
         >
-          <Link
-            to="/"
-            className={`group flex items-center ${light ? "gap-2.5 xl:gap-3.5" : "gap-2.5"}`}
-          >
+          <Link to="/" className={`group flex items-center ${"gap-2.5"}`}>
             <img
               src={logo}
               alt="CerneOps"
-              className={`${light ? "h-6 w-6 md:h-9 md:w-9" : "h-8 w-8 md:h-9 md:w-9"} object-contain transition-transform group-hover:scale-105`}
+              className={`${"h-8 w-8 md:h-9 md:w-9"} object-contain transition-transform group-hover:scale-105`}
             />
-            <span
-              className={`font-brand ${light ? "text-[1.55rem] md:text-[1.7rem]" : "text-[1.55rem] md:text-[1.7rem]"}`}
-            >
+            <span className={`font-brand ${"text-[1.55rem] md:text-[1.7rem]"}`}>
               <span className="brand-cerne">CERNE</span>
               <span className="brand-ops">OPS</span>
             </span>
           </Link>
 
           <nav
-            className={`hidden lg:flex items-center ${light ? "gap-7 text-sm text-foreground/90 xl:gap-12 xl:text-base" : "gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground"}`}
+            className={`hidden lg:flex items-center ${light ? "gap-6 text-[13px] text-muted-foreground xl:gap-10 xl:text-sm" : "gap-2.5 xl:gap-8 text-[13px] xl:text-sm text-muted-foreground"}`}
           >
             {light ? productsMenu : null}
             {(light ? lightNav : visibleDesktopNav).map((item) => (
@@ -202,16 +192,16 @@ export function Header({ light = false }: { light?: boolean }) {
           </nav>
 
           <div
-            className={`flex items-center ${light ? "gap-1 md:gap-2 xl:gap-4" : "gap-2"}`}
+            className={`flex items-center ${light ? "gap-1 sm:gap-2" : "gap-2"}`}
           >
             <div className={light ? "hidden sm:block" : "contents"}>
-              <LanguageSelector large={light} />
+              <LanguageSelector />
             </div>
             <a
               href={CORE_LOGIN_URL}
               className={
                 light
-                  ? "inline-flex min-h-11 items-center px-3 text-base text-foreground/90 transition-colors hover:text-foreground lg:text-sm xl:text-base"
+                  ? "inline-flex min-h-11 items-center px-3 text-sm text-muted-foreground transition-colors hover:text-foreground lg:px-1.5 lg:text-[13px] xl:px-3 xl:text-sm"
                   : "hidden sm:inline-flex text-sm lg:text-[13px] xl:text-sm text-muted-foreground hover:text-foreground transition-colors px-3 lg:px-1.5 xl:px-3 py-2"
               }
             >
@@ -222,13 +212,13 @@ export function Header({ light = false }: { light?: boolean }) {
               onClick={() => openModal("header-cta")}
               className={
                 light
-                  ? "hidden md:inline-flex items-center gap-1.5 whitespace-nowrap border-b border-foreground/60 pb-0.5 text-sm text-foreground transition hover:border-ember xl:text-[15px]"
+                  ? "hidden md:inline-flex items-center gap-1.5 whitespace-nowrap border-b border-foreground/60 pb-0.5 text-sm font-medium text-foreground transition hover:border-ember lg:text-[13px] xl:text-sm"
                   : "hidden md:inline-flex items-center gap-2 whitespace-nowrap rounded-lg gradient-ember text-primary-foreground font-medium text-sm lg:text-[13px] xl:text-sm px-4 lg:px-3 xl:px-4 py-2.5 shadow-ember hover:brightness-110 transition"
               }
             >
               {t("Falar com a CerneOps")}
               {light ? (
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               ) : null}
             </button>
             <button
