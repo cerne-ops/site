@@ -6,7 +6,11 @@ import {
   showcaseActionClass,
 } from "@/components/site/DemoShowcase";
 import { trackDemo } from "@/lib/analytics";
-import { DEMO_HIGHLIGHTS, HOME_DEMO_SLUG } from "@/lib/demo-highlights";
+import {
+  DEMO_HIGHLIGHTS,
+  HOME_DEMO_SLUG,
+  type DemoHighlight,
+} from "@/lib/demo-highlights";
 
 // A análise completa só é carregada quando a pessoa pede para ver.
 const DemoAnalysis = lazy(() =>
@@ -17,10 +21,13 @@ const DemoAnalysis = lazy(() =>
 
 /** Abertura da Home em português. Em inglês seguem HeroCarousel e Hero. */
 export function HomeOpening() {
-  const [slug, setSlug] = useState(HOME_DEMO_SLUG);
+  const [task, setTask] = useState<{ slug: string; highlight: DemoHighlight }>({
+    slug: HOME_DEMO_SLUG,
+    highlight: DEMO_HIGHLIGHTS[HOME_DEMO_SLUG],
+  });
+  const { slug, highlight } = task;
   const [isAnalysisOpen, setIsAnalysisOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const highlight = DEMO_HIGHLIGHTS[slug];
 
   return (
     <section
@@ -39,8 +46,9 @@ export function HomeOpening() {
         <div className="demo-open-card">
           <DemoShowcase
             slug={slug}
-            onSelect={(next) => {
-              setSlug(next);
+            highlight={highlight}
+            onSelect={(nextSlug, nextHighlight) => {
+              setTask({ slug: nextSlug, highlight: nextHighlight });
               setIsAnalysisOpen(false);
             }}
             onTrialClick={() =>
@@ -50,22 +58,22 @@ export function HomeOpening() {
                 agentGroup: highlight.agentGroup,
               })
             }
+            analysisAction={
+              <button
+                ref={toggleRef}
+                type="button"
+                aria-expanded={isAnalysisOpen}
+                aria-controls="home-analise"
+                onClick={() => setIsAnalysisOpen((current) => !current)}
+                className={showcaseActionClass}
+              >
+                {isAnalysisOpen ? "Voltar ao resumo" : "Ver análise completa"}
+              </button>
+            }
             actions={
-              <>
-                <button
-                  ref={toggleRef}
-                  type="button"
-                  aria-expanded={isAnalysisOpen}
-                  aria-controls="home-analise"
-                  onClick={() => setIsAnalysisOpen((current) => !current)}
-                  className={showcaseActionClass}
-                >
-                  {isAnalysisOpen ? "Voltar ao resumo" : "Ver análise completa"}
-                </button>
-                <a href={CATALOG_URL} className={showcaseActionClass}>
-                  Ver todos os Agentes
-                </a>
-              </>
+              <a href={CATALOG_URL} className={showcaseActionClass}>
+                Ver todos os Agentes
+              </a>
             }
           />
         </div>

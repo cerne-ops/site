@@ -3,7 +3,17 @@ export type DemoHighlight = {
   agentName: string;
   agentGroup: string;
   tab: string;
-  icon: "nota" | "orcamento" | "contrato";
+  icon:
+    | "nota"
+    | "orcamento"
+    | "contrato"
+    | "lista"
+    | "grafico"
+    | "pessoas"
+    | "calendario"
+    | "alerta"
+    | "mensagem"
+    | "estoque";
   /** Título da entrada contextual. A segunda parte recebe o destaque. */
   title: [string, string];
   subtitle?: string;
@@ -16,7 +26,8 @@ export type DemoHighlight = {
 };
 
 /**
- * Resumo mostrado na abertura da Home e no topo da demo, por link do agente.
+ * Resumos das três tarefas da abertura da Home. Os dos demais Agentes ficam em
+ * demo-highlights-catalog.ts, carregado só na demo e na busca por tarefa.
  * Todo número e toda conclusão vêm do resultado em core-demo-golden-results.
  */
 export const DEMO_HIGHLIGHTS: Record<string, DemoHighlight> = {
@@ -84,6 +95,9 @@ export const DEMO_HIGHLIGHTS: Record<string, DemoHighlight> = {
 };
 
 export const HOME_DEMO_SLUG = "validador-de-nfe";
+
+/** Tarefas com aba na abertura. As outras são alcançadas pela busca. */
+export const HOME_TASK_SLUGS = Object.keys(DEMO_HIGHLIGHTS);
 
 /** Caminho vigente do teste grátis. Cadastro e Trial não mudam aqui. */
 export const DEMO_TRIAL_URL = "https://cerneops.com.br/planos/trial";

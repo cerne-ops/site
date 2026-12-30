@@ -31,7 +31,9 @@ import {
   DEMO_HIGHLIGHTS,
   DEMO_TRIAL_URL,
   getDemoWhatsappUrl,
+  type DemoHighlight,
 } from "@/lib/demo-highlights";
+import { DEMO_HIGHLIGHTS_CATALOG } from "@/lib/demo-highlights-catalog";
 import {
   hasMeaningfulResultValue,
   isTechnicalResultKey,
@@ -1759,6 +1761,12 @@ function scrollToElement(element: HTMLElement | null) {
   });
 }
 
+// Na demo todos os resumos entram juntos: o link direto precisa deles no servidor.
+const ALL_HIGHLIGHTS: Record<string, DemoHighlight> = {
+  ...DEMO_HIGHLIGHTS,
+  ...DEMO_HIGHLIGHTS_CATALOG,
+};
+
 function trackAgent(event: DemoEvent, agent: DemoAgent) {
   trackDemo(event, {
     agentName: agent.title,
@@ -1992,7 +2000,7 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
       </>
     );
   const highlightSlug =
-    selectedAgent?.slug && DEMO_HIGHLIGHTS[selectedAgent.slug]
+    selectedAgent?.slug && ALL_HIGHLIGHTS[selectedAgent.slug]
       ? selectedAgent.slug
       : undefined;
   const AgentHeading = highlightSlug ? "h2" : "h1";
@@ -2014,30 +2022,33 @@ export function DemoWorkspace({ agentSlug }: { agentSlug?: string }) {
             className="demo-open-wrap relative mb-10 scroll-mt-28"
           >
             <OpeningTitle
-              title={DEMO_HIGHLIGHTS[highlightSlug].title}
-              subtitle={DEMO_HIGHLIGHTS[highlightSlug].subtitle}
+              title={ALL_HIGHLIGHTS[highlightSlug].title}
+              subtitle={ALL_HIGHLIGHTS[highlightSlug].subtitle}
             />
             <div className="demo-open-card">
               <DemoShowcase
                 slug={highlightSlug}
+                highlight={ALL_HIGHLIGHTS[highlightSlug]}
                 onSelect={selectTask}
                 onTrialClick={() =>
                   trackAgent("demo_trial_clicked", selectedAgent)
                 }
+                analysisAction={
+                  <button
+                    ref={analysisToggleRef}
+                    type="button"
+                    aria-expanded={isAnalysisOpen}
+                    aria-controls="demo-analise"
+                    onClick={() => setIsAnalysisOpen((current) => !current)}
+                    className={showcaseActionClass}
+                  >
+                    {isAnalysisOpen
+                      ? "Voltar ao resumo"
+                      : "Ver análise completa"}
+                  </button>
+                }
                 actions={
                   <>
-                    <button
-                      ref={analysisToggleRef}
-                      type="button"
-                      aria-expanded={isAnalysisOpen}
-                      aria-controls="demo-analise"
-                      onClick={() => setIsAnalysisOpen((current) => !current)}
-                      className={showcaseActionClass}
-                    >
-                      {isAnalysisOpen
-                        ? "Voltar ao resumo"
-                        : "Ver análise completa"}
-                    </button>
                     {whatsappUrl ? (
                       <a
                         href={whatsappUrl}
