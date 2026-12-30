@@ -9,7 +9,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LanguageSelector } from "@/components/site/LanguageSelector";
 import { useSupraContactModal } from "@/components/site/SupraContactModal";
 import { useI18n } from "@/lib/i18n";
 
@@ -196,9 +195,6 @@ export function Header({ light: lightProp }: { light?: boolean }) {
           <div
             className={`flex items-center ${light ? "gap-1 sm:gap-2" : "gap-2"}`}
           >
-            <div className={light ? "hidden sm:block" : "contents"}>
-              <LanguageSelector />
-            </div>
             <a
               href={CORE_LOGIN_URL}
               className={
@@ -306,10 +302,6 @@ export function Header({ light: lightProp }: { light?: boolean }) {
                 </Fragment>
               ))}
             </nav>
-
-            <div className="mt-6">
-              <LanguageSelector />
-            </div>
 
             <button
               type="button"

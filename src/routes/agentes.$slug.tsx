@@ -91,6 +91,20 @@ function MarkdownBlock({ block }: { block: AgentMarkdownBlock }) {
     );
   }
 
+  if (block.type === "related") {
+    return (
+      <p className="text-base leading-8 text-muted-foreground">
+        Relacionado:{" "}
+        <a
+          href={`/agentes/${block.slug}`}
+          className="font-medium text-ember underline decoration-ember/40 underline-offset-4 transition hover:decoration-ember focus:outline-none focus-visible:ring-2 focus-visible:ring-ember"
+        >
+          {block.name}
+        </a>
+      </p>
+    );
+  }
+
   if (block.type === "list") {
     return (
       <ul className="space-y-3">
@@ -166,7 +180,15 @@ function AgentPageRoute() {
   const agent = localizeAgentPage(sourceAgent, locale);
   const en = locale === "en-US";
   const canonical = `${SITE_URL}/agentes/${agent.slug}`;
-  const middleIndex = Math.max(4, Math.floor(agent.blocks.length * 0.45));
+  // O convite do meio do texto entra sempre antes de um título, para não
+  // separar uma pergunta da resposta.
+  let middleIndex = Math.max(4, Math.floor(agent.blocks.length * 0.45));
+  while (
+    middleIndex < agent.blocks.length &&
+    agent.blocks[middleIndex]?.type !== "heading"
+  ) {
+    middleIndex += 1;
+  }
   const firstBlocks = agent.blocks.slice(0, middleIndex);
   const lastBlocks = agent.blocks.slice(middleIndex);
   const jsonLd = {

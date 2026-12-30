@@ -684,23 +684,10 @@ export function translateText(text: string, locale: Locale) {
   return textTranslations.get(normalizeText(text)) ?? text;
 }
 
+// O Site é publicado só em português: a chave de idioma saiu do cabeçalho e
+// uma escolha antiga de inglês guardada no navegador deixa de valer.
 function readStoredLocale(): Locale {
-  if (typeof window === "undefined") return DEFAULT_LOCALE;
-  try {
-    const stored = window.localStorage?.getItem(STORAGE_KEY);
-    if (stored === "en-US" || stored === "pt-BR") return stored;
-  } catch {
-    // Some embedded browser contexts disable localStorage.
-  }
-
-  const cookieLocale = document.cookie
-    .split(";")
-    .map((item) => item.trim())
-    .find((item) => item.startsWith(`${COOKIE_KEY}=`))
-    ?.split("=")[1];
-  return cookieLocale === "en-US" || cookieLocale === "pt-BR"
-    ? cookieLocale
-    : DEFAULT_LOCALE;
+  return DEFAULT_LOCALE;
 }
 
 function persistLocale(locale: Locale) {
@@ -797,5 +784,5 @@ export function useI18n() {
 }
 
 export function getInitialLocaleScript() {
-  return `try{var l=(window.localStorage&&window.localStorage.getItem('${STORAGE_KEY}'))||'';if(l!=='en-US'&&l!=='pt-BR'){var m=document.cookie.match(/(?:^|; )${COOKIE_KEY}=([^;]+)/);l=m?decodeURIComponent(m[1]):'';}if(l==='en-US'||l==='pt-BR'){document.documentElement.lang=l;}}catch(e){}`;
+  return `document.documentElement.lang='${DEFAULT_LOCALE}';`;
 }
